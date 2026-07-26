@@ -20,10 +20,13 @@ type Example = {
 }
 ```
 
-## Components
-| Component        | Location                          | Responsibility            |
-| ---------------- | --------------------------------- | ------------------------- |
-| `ComponentName`  | `src/features/…/ComponentName.tsx`| …                         |
+## Slices & Components (FSD)
+State the layer + slice for each piece (app / pages / widgets / features / entities
+/ shared) and respect the import direction.
+
+| Component/Module | Layer/Slice                                 | Responsibility |
+| ---------------- | ------------------------------------------- | -------------- |
+| `ComponentName`  | `src/features/<slice>/ui/ComponentName.tsx` | …              |
 
 ## State & Data Flow
 Where state lives, how it flows, what's derived vs. stored.

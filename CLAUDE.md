@@ -60,25 +60,41 @@ folders in `specs/` to pick the next number.
 
 ---
 
-## Project Architecture
+## Project Architecture — Feature-Sliced Design (FSD)
+
+The `src/` tree follows [Feature-Sliced Design](https://feature-sliced.design).
+Layers are ordered by responsibility; **a layer may only import from layers below
+it** (never sideways within the same layer, never upward).
 
 ```
 src/
-  components/        Reusable, presentational UI primitives (Button, Input, Card…)
-  features/          Feature modules (self-contained: components + hooks + logic)
-    invoice/
-      components/    Invoice-specific components (LineItemRow, InvoicePreview…)
-      hooks/         Feature hooks (useInvoice…)
-      types.ts       Feature-local types
-  hooks/             App-wide reusable hooks
-  lib/               Pure helpers (currency formatting, totals math, pdf export…)
-  types/             Shared/global TypeScript types
-  App.tsx            Root component / layout
-  main.tsx           Entry point
-  index.css          Tailwind import + @theme design tokens
+  main.tsx           Entry point (mounts app)
+  app/               Providers, routing, global styles, root App component
+    styles/index.css   Tailwind import + @theme design tokens
+    App.tsx
+  pages/             Route-level screens (compose widgets/features/entities)
+  widgets/           Large self-sufficient UI blocks (invoice-editor, app-header)
+  features/          User interactions (add-line-item, export-pdf)
+  entities/          Business domain models (invoice, line-item, party)
+  shared/            Reusable, business-agnostic code
+    ui/              Presentational primitives (Button, Input, Card)
+    lib/             Helpers (cn, currency/date utils)
+    config/          Constants and configuration
+    types/           Shared TypeScript types
 ```
 
-Create folders as features need them — don't scaffold empty directories ahead of time.
+**Import direction:** `app → pages → widgets → features → entities → shared`.
+
+**Slices & segments.** Within `pages/widgets/features/entities`, each slice is a
+folder (e.g. `features/add-line-item/`) split into segments: `ui/`, `model/`
+(state, logic), `lib/`, `api/`, `config/`. Each slice exposes a public API via an
+`index.ts` barrel — **import from the slice root, not deep paths.**
+
+**Path alias:** import with `@/…` (maps to `src/`), e.g.
+`import { cn } from '@/shared/lib'`. Never use `../../..` across layers.
+
+Create slices/segments as features need them — don't scaffold empty ones ahead of
+time. The layer folders themselves already exist (each has a short README).
 
 ---
 
@@ -106,12 +122,13 @@ Create folders as features need them — don't scaffold empty directories ahead 
   `className?: string` prop on reusable components and merge it with `cn` so
   conflicting utilities resolve predictably.
   ```tsx
-  import { cn } from '../lib/utils'
+  import { cn } from '@/shared/lib'
   <button className={cn('px-3 py-2 bg-brand text-brand-fg', className)} />
   ```
 - **Types:** `strict` is on. No `any` — use `unknown` + narrowing if needed.
   Prefer `type` aliases over `interface` for consistency.
-- **Imports:** relative within a feature; absolute-ish from `src/` roots otherwise.
+- **Imports:** use the `@/` alias across slices/layers; relative only within the
+  same slice. Respect FSD import direction and import slices via their `index.ts`.
 - **Accessibility:** label every input, use semantic elements, keyboard-usable
   controls. This is a form-heavy app — a11y is a first-class requirement.
 
