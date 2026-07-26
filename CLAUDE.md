@@ -13,10 +13,16 @@ specified, designed, and broken into tasks *before* any implementation code is w
 | Framework    | React 19 (function components + hooks)    |
 | Language     | TypeScript (strict)                       |
 | Styling      | Tailwind CSS v4 (utility-first, no config file — configured in `src/index.css` via `@theme`) |
+| UI primitives| **shadcn/ui** — components copied into `src/shared/ui` (Radix behavior + Tailwind styling; we own the code) |
+| Fonts        | Poppins, self-hosted via `@fontsource/poppins` (no CDN) |
+| PDF export   | `html2canvas-pro` + `jspdf` (client-side snapshot; use the `-pro` fork — classic html2canvas can't parse Tailwind v4 `oklch()` colors) |
 | Build/dev    | Vite                                      |
 | Lint         | ESLint (`npm run lint`)                   |
 
-No component library is used — UI is composed from primitives styled with Tailwind.
+UI is composed from **shadcn/ui primitives** that live in `src/shared/ui` — they are
+copied into the repo and owned/edited like any other code (not a black-box runtime
+component library). Compose these primitives; reach for a new heavy dependency only
+when a spec justifies it. Add shadcn components with `npx shadcn@latest add <name>`.
 
 ### Commands
 
@@ -100,9 +106,12 @@ time. The layer folders themselves already exist (each has a short README).
 
 ## Coding Conventions
 
-- **Components:** function components only. One component per file; filename matches
-  the component (`LineItemRow.tsx` exports `LineItemRow`). Co-locate a component's
-  types in the same file unless shared.
+- **Components:** function components only. One component per file. **All filenames are
+  `snake_case`** (`line_item_row.tsx` exports `LineItemRow`; `compute_totals.ts` exports
+  `computeTotals`) — the file name is snake_case, the exported symbol keeps its normal
+  casing. Co-locate a component's types in the same file unless shared.
+- **Comments:** keep them minimal — write self-explanatory code and comment only the
+  non-obvious "why", not the "what".
 - **Props:** define an explicit `type Props = { … }`. Prefer required props; use
   optional only when there's a sensible default.
 - **State:** keep state as local as possible. Lift only when shared. Derive values
@@ -114,9 +123,12 @@ time. The layer folders themselves already exist (each has a short README).
   dynamic values. Extract repeated class strings into a component, not a `@apply`
   soup.
 - **Colors — no hardcoding.** Never use arbitrary color values in components
-  (e.g. `bg-[#432432]`, `text-[rgb(...)]`). **Every color must be declared as an
-  `@theme` token in `src/index.css`** and used by its token name
-  (e.g. `bg-brand`, `text-ink`). Adding a color = adding a token first.
+  (e.g. `bg-[#432432]`, `text-[rgb(...)]`). **Every color must be declared as a
+  token in `src/app/styles/index.css`** and used by its token name
+  (e.g. `bg-brand`, `text-ink`). Adding a color = adding a token first. This covers
+  both our `@theme` tokens and the design tokens shadcn's `init` writes into that same
+  file (`bg-background`, `text-foreground`, `border-input`, …) — shadcn primitives may
+  use their own tokens; app/invoice UI uses the project tokens.
 - **Class merging:** compose/merge class names with the `cn` helper from
   `src/lib/utils.ts` (clsx + tailwind-merge). Always accept an optional
   `className?: string` prop on reusable components and merge it with `cn` so
@@ -138,3 +150,24 @@ time. The layer folders themselves already exist (each has a short README).
 - [ ] Lints clean (`npm run lint`)
 - [ ] Matches the acceptance criteria in the feature's spec.md
 - [ ] Corresponding task checked off in tasks.md
+- [ ] **Auto-committed** (see below)
+
+## Auto-commit (during `/implement`)
+
+Commit **automatically after each completed task** — no need to ask first. One clean,
+focused commit per task:
+
+1. Finish the task and confirm it meets the Definition of Done above (build + lint pass).
+2. Check off the task in `tasks.md`.
+3. Stage the task's changes and commit with a **Conventional Commit** message whose
+   scope reflects the FSD slice/layer touched, e.g.:
+   - `feat(entities): add invoice money math (integer cents)`
+   - `feat(shared): scaffold shadcn Button/Input primitives`
+   - `feat(widgets): add InvoiceDocument preview`
+   - `chore(deps): add html2canvas-pro, jspdf, @fontsource/poppins`
+4. **No Claude co-author trailer** and no attribution footer (enforced in
+   `.claude/settings.json`; keep it that way).
+
+Keep commits atomic — if a task naturally splits, make more than one small commit rather
+than one sprawling commit. Never bundle unrelated tasks into a single commit. Work on a
+feature branch, not `main`.
