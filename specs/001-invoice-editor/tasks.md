@@ -12,10 +12,10 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
 (Conventional Commit, FSD-scoped, no trailer — see CLAUDE.md).
 
 ### Setup & tooling
-- [ ] **T1** — [Setup] Add deps: `html2canvas-pro`, `jspdf`, `@fontsource/poppins`; run
+- [x] **T1** — [Setup] Add deps: `html2canvas-pro`, `jspdf`, `@fontsource/poppins`; run
   `npx shadcn@latest init` (Tailwind v4 / React 19), pointing the components dir at
   `src/shared/ui` and the `@/` alias at `src/`. Confirm `npm run build` still passes.
-- [ ] **T2** — [Setup] Add shadcn primitives: `button input textarea label select card
+- [x] **T2** — [Setup] Add shadcn primitives: `button input textarea label select card
   dialog separator` (`npx shadcn@latest add …`). Re-export each from `@/shared/ui`.
 - [ ] **T3** — [Setup] In `src/app/styles/index.css`, **merge** (don't overwrite shadcn's
   init output) the new `@theme` tokens: `--font-poppins`, `--color-bg`, `--color-surface`,
