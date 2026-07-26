@@ -2,12 +2,12 @@ import { useState, type RefObject } from 'react'
 import { Button } from '@/shared/ui'
 import { exportInvoicePdf } from '../lib/export_invoice_pdf'
 
-type Props = {
-  targetRef: RefObject<HTMLElement | null>
+type Props<T extends HTMLElement> = {
+  targetRef: RefObject<T | null>
   filename: string
 }
 
-export function DownloadPdfButton({ targetRef, filename }: Props) {
+export function DownloadPdfButton<T extends HTMLElement>({ targetRef, filename }: Props<T>) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 

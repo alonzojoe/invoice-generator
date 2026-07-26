@@ -63,13 +63,13 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   Barrel the feature (`index.ts`). *(FR-23)*
 
 ### Widget: invoice-preview (the canonical render)
-- [ ] **T16** — [Component] `src/widgets/invoice-preview/ui/InvoiceDocument.tsx`: the
+- [x] **T16** — [Component] `src/widgets/invoice-preview/ui/InvoiceDocument.tsx`: the
   fixed-size A4 "paper" in `font-poppins` rendering **all** sections — accent header band
   (title + No/date/period), FROM/BILL-TO columns, description, work-summary grid with the
   `bg-accent-soft` total-due chip, note with clickable link, payment details + framed
   logo/QR box, footer with signature + sign-off. Read-only; props: `{ invoice }`. Uses
   `computeTotals`, `deriveInvoiceTitle`, `formatMoney`, `formatDate`. *(FR-1, FR-5…18, FR-20, FR-24)*
-- [ ] **T17** — [Component] `src/widgets/invoice-preview/ui/PreviewDialog.tsx`: shadcn
+- [x] **T17** — [Component] `src/widgets/invoice-preview/ui/PreviewDialog.tsx`: shadcn
   `Dialog` showing full-size `InvoiceDocument` behind a `ref` + `DownloadPdfButton`.
   Barrel the widget. *(FR-22, FR-23)*
 
