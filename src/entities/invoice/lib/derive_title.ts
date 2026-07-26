@@ -5,12 +5,17 @@ function monthYear(billingStart: string): string {
   return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 }
 
-// "June 2026 Invoice - Joenell Alonzo"; degrades gracefully when either input is blank.
-export function deriveInvoiceTitle(billingStart: string, senderName: string): string {
+// "June 2026 Invoice" — shown as the document header (no name).
+export function deriveInvoiceHeading(billingStart: string): string {
   const period = monthYear(billingStart)
+  return period ? `${period} Invoice` : 'Invoice'
+}
+
+// "June 2026 Invoice - Joenell Alonzo" — used for the export file name.
+export function deriveInvoiceTitle(billingStart: string, senderName: string): string {
+  const heading = deriveInvoiceHeading(billingStart)
   const name = senderName.trim()
-  const left = period ? `${period} Invoice` : 'Invoice'
-  return name ? `${left} - ${name}` : left
+  return name ? `${heading} - ${name}` : heading
 }
 
 export function deriveExportFileName(billingStart: string, senderName: string): string {
