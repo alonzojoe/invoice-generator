@@ -48,11 +48,11 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   Add `src/entities/invoice/index.ts` barrel exposing types + lib + defaults. *(FR-19)*
 
 ### Shared UI wrappers
-- [ ] **T12** — [Component] `src/shared/ui/Field.tsx`: `Label` + control slot + optional
+- [x] **T12** — [Component] `src/shared/ui/field.tsx`: `Label` + control slot + optional
   error text, wiring `htmlFor`/`id` for a11y; accepts `className` (merged via `cn`). *(FR-21)*
-- [ ] **T13** — [Component] `src/shared/ui/ImageDropField.tsx`: labeled image picker →
+- [x] **T13** — [Component] `src/shared/ui/image_drop_field.tsx`: labeled image picker →
   `fileToDataUrl` → `onChange(dataUrl)`, thumbnail preview + Clear button + inline
-  `text-danger` on invalid file. *(FR-17, FR-18)*
+  `text-destructive` on invalid file. *(FR-17, FR-18)*
 
 ### Feature: export-pdf
 - [ ] **T14** — [Logic] `src/features/export-pdf/lib/exportInvoicePdf.ts`: await

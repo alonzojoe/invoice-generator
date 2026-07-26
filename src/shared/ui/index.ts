@@ -6,4 +6,5 @@ export * from './select'
 export * from './card'
 export * from './dialog'
 export * from './separator'
-// Field, ImageDropField added in T12/T13
+export { Field } from './field'
+export { ImageDropField } from './image_drop_field'
