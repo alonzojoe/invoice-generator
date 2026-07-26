@@ -1,38 +1,49 @@
 import { useId } from 'react'
-import type { Invoice } from '@/entities/invoice'
 import { Field, ImageDropField, Input, Textarea } from '@/shared/ui'
+import type { InvoiceForm } from '../model/use_invoice_form'
 
 type Props = {
-  invoice: Invoice
-  onChange: (patch: Partial<Invoice>) => void
+  form: InvoiceForm
 }
 
-export function ClosingSection({ invoice, onChange }: Props) {
+export function ClosingSection({ form }: Props) {
   const id = useId()
   return (
     <div className="grid gap-4">
-      <Field label="Closing message" htmlFor={`${id}-msg`}>
-        <Textarea
-          id={`${id}-msg`}
-          rows={2}
-          value={invoice.closingMessage}
-          onChange={(e) => onChange({ closingMessage: e.target.value })}
-          placeholder="Thank you for the opportunity to work with your team."
-        />
-      </Field>
-      <ImageDropField
-        label="Signature image (optional)"
-        value={invoice.signatureImage}
-        onChange={(signatureImage) => onChange({ signatureImage })}
-      />
-      <Field label="Sign-off name" htmlFor={`${id}-name`}>
-        <Input
-          id={`${id}-name`}
-          value={invoice.signOffName}
-          onChange={(e) => onChange({ signOffName: e.target.value })}
-          placeholder="Joenell C. Alonzo"
-        />
-      </Field>
+      <form.Field name="closingMessage">
+        {(field) => (
+          <Field label="Closing message" htmlFor={`${id}-msg`}>
+            <Textarea
+              id={`${id}-msg`}
+              rows={2}
+              value={field.state.value}
+              onChange={(e) => field.handleChange(e.target.value)}
+              onBlur={field.handleBlur}
+            />
+          </Field>
+        )}
+      </form.Field>
+      <form.Field name="signatureImage">
+        {(field) => (
+          <ImageDropField
+            label="Signature image (optional)"
+            value={field.state.value}
+            onChange={(image) => field.handleChange(image)}
+          />
+        )}
+      </form.Field>
+      <form.Field name="signOffName">
+        {(field) => (
+          <Field label="Sign-off name" htmlFor={`${id}-name`}>
+            <Input
+              id={`${id}-name`}
+              value={field.state.value}
+              onChange={(e) => field.handleChange(e.target.value)}
+              onBlur={field.handleBlur}
+            />
+          </Field>
+        )}
+      </form.Field>
     </div>
   )
 }

@@ -1,34 +1,45 @@
 import { useId } from 'react'
-import type { Invoice } from '@/entities/invoice'
 import { Field, Input, Textarea } from '@/shared/ui'
+import type { InvoiceForm } from '../model/use_invoice_form'
 
 type Props = {
-  invoice: Invoice
-  onChange: (patch: Partial<Invoice>) => void
+  form: InvoiceForm
 }
 
-export function NoteSection({ invoice, onChange }: Props) {
+export function NoteSection({ form }: Props) {
   const id = useId()
   return (
     <div className="grid gap-4">
-      <Field label="Note" htmlFor={`${id}-note`}>
-        <Textarea
-          id={`${id}-note`}
-          rows={2}
-          value={invoice.note}
-          onChange={(e) => onChange({ note: e.target.value })}
-          placeholder="Full daily breakdown is available in the attached timesheet."
-        />
-      </Field>
-      <Field label="Note link (optional)" htmlFor={`${id}-link`}>
-        <Input
-          id={`${id}-link`}
-          type="url"
-          value={invoice.noteLink}
-          onChange={(e) => onChange({ noteLink: e.target.value })}
-          placeholder="https://…"
-        />
-      </Field>
+      <form.Field name="note">
+        {(field) => (
+          <Field label="Note" htmlFor={`${id}-note`}>
+            <Textarea
+              id={`${id}-note`}
+              rows={2}
+              value={field.state.value}
+              onChange={(e) => field.handleChange(e.target.value)}
+              onBlur={field.handleBlur}
+            />
+          </Field>
+        )}
+      </form.Field>
+      <form.Field name="noteLink">
+        {(field) => (
+          <Field
+            label="Timesheet link (optional)"
+            htmlFor={`${id}-link`}
+            hint="Turns the word “timesheet” in the note into a link."
+          >
+            <Input
+              id={`${id}-link`}
+              type="url"
+              value={field.state.value}
+              onChange={(e) => field.handleChange(e.target.value)}
+              onBlur={field.handleBlur}
+            />
+          </Field>
+        )}
+      </form.Field>
     </div>
   )
 }

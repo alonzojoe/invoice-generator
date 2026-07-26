@@ -1,52 +1,68 @@
 import { useId } from 'react'
-import type { Invoice } from '@/entities/invoice'
 import { Field, Input, Textarea } from '@/shared/ui'
+import type { InvoiceForm } from '../model/use_invoice_form'
 
 type Props = {
-  invoice: Invoice
-  onChange: (patch: Partial<Invoice>) => void
+  form: InvoiceForm
 }
 
-export function PartiesSection({ invoice, onChange }: Props) {
+export function PartiesSection({ form }: Props) {
   const id = useId()
-  const { from, to } = invoice
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       <div className="grid gap-4">
-        <Field label="Your full name" htmlFor={`${id}-fn`}>
-          <Input
-            id={`${id}-fn`}
-            value={from.name}
-            onChange={(e) => onChange({ from: { ...from, name: e.target.value } })}
-            placeholder="Joenell C. Alonzo"
-          />
-        </Field>
-        <Field label="Your address" htmlFor={`${id}-fa`}>
-          <Textarea
-            id={`${id}-fa`}
-            rows={3}
-            value={from.address}
-            onChange={(e) => onChange({ from: { ...from, address: e.target.value } })}
-          />
-        </Field>
+        <form.Field name="from.name">
+          {(field) => (
+            <Field label="Your full name" htmlFor={`${id}-fn`}>
+              <Input
+                id={`${id}-fn`}
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
+              />
+            </Field>
+          )}
+        </form.Field>
+        <form.Field name="from.address">
+          {(field) => (
+            <Field label="Your address" htmlFor={`${id}-fa`}>
+              <Textarea
+                id={`${id}-fa`}
+                rows={3}
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
+              />
+            </Field>
+          )}
+        </form.Field>
       </div>
       <div className="grid gap-4">
-        <Field label="Client company" htmlFor={`${id}-tn`}>
-          <Input
-            id={`${id}-tn`}
-            value={to.name}
-            onChange={(e) => onChange({ to: { ...to, name: e.target.value } })}
-            placeholder="PROMEET"
-          />
-        </Field>
-        <Field label="Client address" htmlFor={`${id}-ta`}>
-          <Textarea
-            id={`${id}-ta`}
-            rows={3}
-            value={to.address}
-            onChange={(e) => onChange({ to: { ...to, address: e.target.value } })}
-          />
-        </Field>
+        <form.Field name="to.name">
+          {(field) => (
+            <Field label="Client company" htmlFor={`${id}-tn`}>
+              <Input
+                id={`${id}-tn`}
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
+              />
+            </Field>
+          )}
+        </form.Field>
+        <form.Field name="to.address">
+          {(field) => (
+            <Field label="Client address" htmlFor={`${id}-ta`}>
+              <Textarea
+                id={`${id}-ta`}
+                rows={3}
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                onBlur={field.handleBlur}
+              />
+            </Field>
+          )}
+        </form.Field>
       </div>
     </div>
   )

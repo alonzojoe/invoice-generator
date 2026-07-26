@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import type { Invoice } from '@/entities/invoice'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui'
+import type { InvoiceForm } from '../model/use_invoice_form'
 import { ClosingSection } from './closing_section'
 import { MetaSection } from './meta_section'
 import { NoteSection } from './note_section'
@@ -9,30 +9,29 @@ import { PaymentSection } from './payment_section'
 import { ServicesSection } from './services_section'
 
 type Props = {
-  invoice: Invoice
-  onChange: (patch: Partial<Invoice>) => void
+  form: InvoiceForm
 }
 
-export function InvoiceEditor({ invoice, onChange }: Props) {
+export function InvoiceEditor({ form }: Props) {
   return (
     <div className="grid gap-6">
       <EditorCard title="Invoice details">
-        <MetaSection invoice={invoice} onChange={onChange} />
+        <MetaSection form={form} />
       </EditorCard>
       <EditorCard title="Parties">
-        <PartiesSection invoice={invoice} onChange={onChange} />
+        <PartiesSection form={form} />
       </EditorCard>
       <EditorCard title="Services & work summary">
-        <ServicesSection invoice={invoice} onChange={onChange} />
+        <ServicesSection form={form} />
       </EditorCard>
       <EditorCard title="Note">
-        <NoteSection invoice={invoice} onChange={onChange} />
+        <NoteSection form={form} />
       </EditorCard>
       <EditorCard title="Payment details">
-        <PaymentSection invoice={invoice} onChange={onChange} />
+        <PaymentSection form={form} />
       </EditorCard>
       <EditorCard title="Closing">
-        <ClosingSection invoice={invoice} onChange={onChange} />
+        <ClosingSection form={form} />
       </EditorCard>
     </div>
   )
