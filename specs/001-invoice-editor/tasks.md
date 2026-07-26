@@ -24,14 +24,14 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   page background to `bg-bg`.
 
 ### Shared logic & config
-- [ ] **T4** — [Logic] `src/shared/lib/money.ts`: `roundCents`, `parseRateToCents`
+- [x] **T4** — [Logic] `src/shared/lib/money.ts`: `roundCents`, `parseRateToCents`
   (integer-string parse — no float drift), `formatMoney(cents, currency)` →
   `"$1,056.00 USD"`. Export from `@/shared/lib`. *(FR-11)*
-- [ ] **T5** — [Config] `src/shared/config/currencies.ts`: `CURRENCIES` = USD, EUR
+- [x] **T5** — [Config] `src/shared/config/currencies.ts`: `CURRENCIES` = USD, EUR
   (`code`/`symbol`/`locale`) + `Currency` re-use. Barrel it. *(FR-13)*
-- [ ] **T6** — [Logic] `src/shared/lib/date.ts`: `formatDate`, `formatBillingPeriod`
+- [x] **T6** — [Logic] `src/shared/lib/date.ts`: `formatDate`, `formatBillingPeriod`
   (graceful on blank ISO strings). Export from `@/shared/lib`. *(FR-3, FR-4)*
-- [ ] **T7** — [Logic] `src/shared/lib/image.ts`: `fileToDataUrl(file)` via `FileReader`
+- [x] **T7** — [Logic] `src/shared/lib/image.ts`: `fileToDataUrl(file)` via `FileReader`
   with `image/*` + ~2 MB validation (rejects with a typed error). Barrel it. *(FR-17, FR-18)*
 
 ### Entity: invoice
