@@ -12,9 +12,9 @@
   /* Invoice/app tokens — layered alongside shadcn's semantic tokens.
      Secondary text -> text-muted-foreground, hairlines -> border-border,
      errors -> text-destructive (all shadcn); the below cover what shadcn lacks. */
-  --color-brand: #4f46e5;      /* accent: header band, section rules */
+  --color-brand: #2563eb;      /* accent: section rules, total-due, links */
   --color-brand-fg: #ffffff;   /* text on brand */
-  --color-brand-soft: #eef2ff; /* total-due chip background */
+  --color-brand-soft: #eff6ff; /* total-due chip background */
   --color-ink: #0f172a;        /* primary invoice text */
   --color-bg: #f1f5f9;         /* app page background */
   --color-surface: #ffffff;    /* invoice paper / cards */
