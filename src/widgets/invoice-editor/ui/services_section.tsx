@@ -94,14 +94,14 @@ export function ServicesSection({ invoice, onChange }: Props) {
         </Field>
       </div>
 
-      <div className="rounded-md bg-brand-soft px-4 py-3 text-sm">
+      <div className="rounded-md border border-border bg-muted px-4 py-3 text-sm">
         <div className="flex justify-between">
-          <span className="text-ink/70">Total hours worked</span>
+          <span className="text-muted-foreground">Total hours worked</span>
           <span className="font-medium text-ink">{totals.totalHours} hours</span>
         </div>
         <div className="mt-1 flex justify-between">
-          <span className="text-ink/70">Total amount due</span>
-          <span className="font-bold text-brand">
+          <span className="text-muted-foreground">Total amount due</span>
+          <span className="font-bold text-ink">
             {formatMoney(totals.amountCents, invoice.payment.currency)}
           </span>
         </div>

@@ -19,101 +19,111 @@ export function InvoiceDocument({ invoice }: Props) {
   const rateCents = invoice.work.hourlyRateCents ?? 0
 
   return (
-    <article className="flex w-[794px] min-h-[1123px] flex-col bg-surface font-sans text-ink">
-      <header className="flex items-start justify-between gap-8 bg-brand px-12 py-10 text-brand-fg">
-        <h1 className="max-w-[60%] text-3xl font-bold leading-tight tracking-tight">
-          {title}
-        </h1>
-        <dl className="space-y-1 text-right text-sm">
+    <article className="flex w-[794px] min-h-[1123px] flex-col bg-surface px-14 py-12 font-sans text-ink">
+      <header>
+        <h1 className="text-2xl font-bold uppercase tracking-tight">{title}</h1>
+        <div className="mt-3 space-y-0.5 text-sm">
           <MetaRow label="Invoice No" value={invoice.invoiceNumber} />
           <MetaRow label="Invoice Date" value={formatDate(invoice.invoiceDate)} />
           <MetaRow
             label="Billing Period"
             value={formatBillingPeriod(invoice.billingStart, invoice.billingEnd)}
           />
-        </dl>
+        </div>
       </header>
 
-      <div className="flex flex-1 flex-col gap-8 px-12 py-10">
-        <section className="grid grid-cols-2 gap-8">
-          <PartyBlock label="From" party={invoice.from} />
-          <PartyBlock label="Bill To" party={invoice.to} />
-        </section>
+      <Divider />
 
-        <Section title="Description of Services">
-          <p className="whitespace-pre-line text-sm leading-relaxed text-ink/80">
-            {invoice.serviceDescription}
-          </p>
-        </Section>
+      <section className="grid grid-cols-2 gap-8">
+        <PartyBlock label="From" party={invoice.from} />
+        <PartyBlock label="To" party={invoice.to} />
+      </section>
 
-        <Section title="Work Summary">
-          <dl className="grid max-w-lg grid-cols-2 gap-x-8 gap-y-2 text-sm">
-            <SummaryRow label="Hourly rate" value={formatMoney(rateCents, currency)} />
-            <SummaryRow label="Working" value={`${days} days × ${hoursPerDay} hrs/day`} />
-            <SummaryRow label="Total hours worked" value={`${totalHours} hours`} />
-          </dl>
-          <div className="mt-4 inline-flex items-baseline gap-3 rounded-lg bg-brand-soft px-4 py-3">
-            <span className="text-sm font-medium text-ink/70">Total amount due</span>
-            <span className="text-xl font-bold text-brand">
-              {formatMoney(amountCents, currency)}
-            </span>
-          </div>
-        </Section>
+      <Divider />
 
-        {invoice.note ? (
-          <p className="text-sm italic leading-relaxed text-muted-foreground">
-            <span className="font-medium not-italic text-ink">Note: </span>
-            {invoice.note}
-            {invoice.noteLink ? (
-              <>
-                {' '}
-                <a
-                  href={invoice.noteLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-brand underline"
-                >
-                  Link
-                </a>
-              </>
-            ) : null}
-          </p>
-        ) : null}
+      <Section title="Description of Services">
+        <p className="whitespace-pre-line text-sm leading-relaxed">
+          {invoice.serviceDescription}
+        </p>
+      </Section>
 
-        <Section title="Payment Details">
-          <div className="grid grid-cols-[1fr_auto] items-start gap-8">
-            <dl className="space-y-1 text-sm">
-              <PayRow label="Currency" value={currency} />
-              <PayRow label="Payment method" value={invoice.payment.method} />
-              <PayRow label="Account holder" value={invoice.payment.accountHolder} />
-              <PayRow label="Bank" value={invoice.payment.bankName} />
-              <PayRow label="Account number" value={invoice.payment.accountNumber} />
-              {invoice.payment.identifierValue ? (
-                <PayRow
-                  label={invoice.payment.identifierType}
-                  value={invoice.payment.identifierValue}
-                />
-              ) : null}
-            </dl>
-            {invoice.payment.image ? (
-              <img
-                src={invoice.payment.image}
-                alt="Payment"
-                className="h-32 w-32 rounded-lg border border-border object-contain"
+      <Section title="Work Summary">
+        <ul className="list-disc space-y-1 pl-5 text-sm">
+          <li>
+            Hourly rate: <strong>{formatMoney(rateCents, currency)}</strong>
+          </li>
+          <li>
+            Total working days:{' '}
+            <strong>
+              {days} days, {hoursPerDay} hours per day
+            </strong>
+          </li>
+          <li>
+            Total hours worked: <strong>{totalHours} hours</strong>
+          </li>
+          <li>
+            Total amount due: <strong>{formatMoney(amountCents, currency)}</strong>
+          </li>
+        </ul>
+      </Section>
+
+      {invoice.note ? (
+        <p className="mt-6 text-sm italic leading-relaxed text-muted-foreground">
+          <span className="font-semibold not-italic text-ink">Note: </span>
+          {invoice.note}
+          {invoice.noteLink ? (
+            <>
+              {' '}
+              <a
+                href={invoice.noteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                Link
+              </a>
+            </>
+          ) : null}
+        </p>
+      ) : null}
+
+      <Section title="Payment Details">
+        <div className="grid grid-cols-[1fr_auto] items-start gap-8">
+          <dl className="space-y-1 text-sm">
+            <PayRow label="Currency" value={currency} />
+            <PayRow label="Payment method" value={invoice.payment.method} />
+            <PayRow label="Account holder" value={invoice.payment.accountHolder} />
+            <PayRow label="Bank" value={invoice.payment.bankName} />
+            <PayRow label="Account number" value={invoice.payment.accountNumber} />
+            {invoice.payment.identifierValue ? (
+              <PayRow
+                label={invoice.payment.identifierType}
+                value={invoice.payment.identifierValue}
               />
             ) : null}
-          </div>
-        </Section>
-      </div>
+          </dl>
+          {invoice.payment.image ? (
+            <img
+              src={invoice.payment.image}
+              alt="Payment"
+              className="h-32 w-32 object-contain"
+            />
+          ) : null}
+        </div>
+      </Section>
 
-      <footer className="space-y-4 border-t border-border px-12 pb-12 pt-6">
+      <div className="flex-1" />
+
+      <Divider />
+
+      <footer className="space-y-4">
         {invoice.closingMessage ? (
-          <p className="whitespace-pre-line text-sm leading-relaxed text-ink/80">
+          <p className="whitespace-pre-line text-sm leading-relaxed">
             {invoice.closingMessage}
           </p>
         ) : null}
         <div>
-          <p className="text-sm text-ink/70">Best regards,</p>
+          <p className="text-sm">Best regards,</p>
           {invoice.signatureImage ? (
             <img
               src={invoice.signatureImage}
@@ -122,7 +132,7 @@ export function InvoiceDocument({ invoice }: Props) {
             />
           ) : null}
           {invoice.signOffName ? (
-            <p className="font-semibold text-ink">{invoice.signOffName}</p>
+            <p className="font-semibold">{invoice.signOffName}</p>
           ) : null}
         </div>
       </footer>
@@ -130,46 +140,35 @@ export function InvoiceDocument({ invoice }: Props) {
   )
 }
 
+function Divider() {
+  return <hr className="my-6 border-border" />
+}
+
 function MetaRow({ label, value }: { label: string; value: string }) {
-  if (!value) return null
   return (
-    <div className="flex justify-end gap-2">
-      <dt className="opacity-80">{label}:</dt>
-      <dd className="font-medium">{value}</dd>
-    </div>
+    <p>
+      <span className="font-semibold">{label}:</span>{' '}
+      <span>{value}</span>
+    </p>
   )
 }
 
 function PartyBlock({ label, party }: { label: string; party: Party }) {
   return (
-    <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {label}
-      </p>
-      <p className="mt-1 font-semibold text-ink">{party.name}</p>
-      <p className="whitespace-pre-line text-sm text-ink/70">{party.address}</p>
+    <div className="text-sm">
+      <p className="font-semibold">{label}:</p>
+      <p className="mt-0.5">{party.name}</p>
+      <p className="whitespace-pre-line text-muted-foreground">{party.address}</p>
     </div>
   )
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section>
-      <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink">
-        <span className="h-4 w-1 rounded-full bg-brand" />
-        {title}
-      </h2>
+    <section className="mt-6">
+      <h2 className="mb-2 text-base font-bold">{title}</h2>
       {children}
     </section>
-  )
-}
-
-function SummaryRow({ label, value }: { label: string; value: string }) {
-  return (
-    <>
-      <dt className="text-ink/60">{label}</dt>
-      <dd className="font-medium text-ink">{value}</dd>
-    </>
   )
 }
 
@@ -177,8 +176,8 @@ function PayRow({ label, value }: { label: string; value: string }) {
   if (!value) return null
   return (
     <div className="flex gap-2">
-      <dt className="text-ink/60">{label}:</dt>
-      <dd className="font-medium text-ink">{value}</dd>
+      <dt>{label}:</dt>
+      <dd className="font-medium">{value}</dd>
     </div>
   )
 }
