@@ -24,12 +24,18 @@ export function InvoiceDocument({ invoice }: Props) {
         <h1 className="text-2xl font-bold uppercase tracking-tight">{title}</h1>
         <div className="mt-4 flex justify-between gap-6 text-sm">
           <HeaderMeta label="Invoice No" value={invoice.invoiceNumber} />
-          <HeaderMeta label="Invoice Date" value={formatDate(invoice.invoiceDate)} />
-          <HeaderMeta
-            label="Billing Period"
-            value={formatBillingPeriod(invoice.billingStart, invoice.billingEnd)}
-            align="right"
-          />
+          <div className="space-y-2 text-right">
+            <HeaderMeta
+              label="Invoice Date"
+              value={formatDate(invoice.invoiceDate)}
+              align="right"
+            />
+            <HeaderMeta
+              label="Billing Period"
+              value={formatBillingPeriod(invoice.billingStart, invoice.billingEnd)}
+              align="right"
+            />
+          </div>
         </div>
       </header>
 
