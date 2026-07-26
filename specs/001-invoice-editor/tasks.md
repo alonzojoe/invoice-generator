@@ -35,15 +35,15 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   with `image/*` + ~2 MB validation (rejects with a typed error). Barrel it. *(FR-17, FR-18)*
 
 ### Entity: invoice
-- [ ] **T8** — [Types] `src/entities/invoice/model/types.ts`: `Currency`, `Party`,
+- [x] **T8** — [Types] `src/entities/invoice/model/types.ts`: `Currency`, `Party`,
   `BankIdentifierType`, `WorkSummary`, `PaymentDetails`, `Invoice` (incl.
   `signatureImage`). *(data model)*
-- [ ] **T9** — [Logic] `src/entities/invoice/lib/computeTotals.ts`: `computeTotals(work)`
+- [x] **T9** — [Logic] `src/entities/invoice/lib/computeTotals.ts`: `computeTotals(work)`
   → `{ totalHours, amountCents }`, null-coalescing to 0. *(FR-10)*
-- [ ] **T10** — [Logic] `src/entities/invoice/lib/deriveTitle.ts`: `deriveInvoiceTitle`
+- [x] **T10** — [Logic] `src/entities/invoice/lib/deriveTitle.ts`: `deriveInvoiceTitle`
   ("June 2026 Invoice - Joenell Alonzo", from `billingStart` + sender name, degrades on
   blank) and `deriveExportFileName` (+ `.pdf`). *(FR-1, FR-23)*
-- [ ] **T11** — [Config] `src/entities/invoice/config/defaults.ts`:
+- [x] **T11** — [Config] `src/entities/invoice/config/defaults.ts`:
   `createEmptyInvoice()` — all fields blank, `currency: 'USD'`, numeric fields `null`.
   Add `src/entities/invoice/index.ts` barrel exposing types + lib + defaults. *(FR-19)*
 
