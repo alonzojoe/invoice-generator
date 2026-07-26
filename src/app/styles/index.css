@@ -1,8 +1,5 @@
 @import 'tailwindcss';
 
-/* Design tokens for the invoice generator.
-   Expose brand colors as CSS variables so they can be used via Tailwind's
-   arbitrary values (e.g. bg-[var(--color-brand)]) or referenced in components. */
 @theme {
   --color-brand: #4f46e5;
   --color-brand-fg: #ffffff;
