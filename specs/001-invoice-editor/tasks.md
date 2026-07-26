@@ -74,20 +74,20 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   Barrel the widget. *(FR-22, FR-23)*
 
 ### Widget: invoice-editor (form sections)
-- [ ] **T18** — [Component] `MetaSection` — invoice number, invoice date, billing
+- [x] **T18** — [Component] `MetaSection` — invoice number, invoice date, billing
   start/end (via `Field` + shadcn inputs). *(FR-2…4)*
-- [ ] **T19** — [Component] `PartiesSection` — From (name + address) / To (company +
+- [x] **T19** — [Component] `PartiesSection` — From (name + address) / To (company +
   address) with `Textarea` for addresses. *(FR-5, FR-6)*
-- [ ] **T20** — [Component] `ServicesSection` — description `Textarea`; rate / working
+- [x] **T20** — [Component] `ServicesSection` — description `Textarea`; rate / working
   days / hours-per-day number inputs (`min={0}`, blank→null); shows live total hours +
   total amount due from `computeTotals` + `formatMoney`. *(FR-7…11)*
-- [ ] **T21** — [Component] `NoteSection` — note `Textarea` + link URL input. *(FR-12)*
-- [ ] **T22** — [Component] `PaymentSection` — currency `Select` (from `CURRENCIES`),
+- [x] **T21** — [Component] `NoteSection` — note `Textarea` + link URL input. *(FR-12)*
+- [x] **T22** — [Component] `PaymentSection` — currency `Select` (from `CURRENCIES`),
   method, account holder, bank name, account number; identifier-type `Select`
   (SWIFT/IBAN/Other) + value; `ImageDropField` for logo/QR. *(FR-13…17)*
-- [ ] **T23** — [Component] `ClosingSection` — closing message `Textarea`,
+- [x] **T23** — [Component] `ClosingSection` — closing message `Textarea`,
   `ImageDropField` for signature, sign-off name. *(FR-18)*
-- [ ] **T24** — [Wire-up] `InvoiceEditor` composes T18–T23 into scrollable sections;
+- [x] **T24** — [Wire-up] `InvoiceEditor` composes T18–T23 into scrollable sections;
   props `{ invoice, onChange }` with section-scoped immutable patches. Barrel the widget.
 
 ### Page & app wire-up
