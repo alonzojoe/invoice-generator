@@ -91,11 +91,11 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   props `{ invoice, onChange }` with section-scoped immutable patches. Barrel the widget.
 
 ### Page & app wire-up
-- [ ] **T25** — [Wire-up] `src/pages/invoice/ui/InvoicePage.tsx`: `useState<Invoice>`
+- [x] **T25** — [Wire-up] `src/pages/invoice/ui/InvoicePage.tsx`: `useState<Invoice>`
   (`createEmptyInvoice`), two-column layout — `InvoiceEditor` left, CSS-scaled live
   `InvoiceDocument` right — plus a "Preview & Export" trigger opening `PreviewDialog`.
   Barrel the page. *(FR-20, FR-22)*
-- [ ] **T26** — [Wire-up] `src/app/App.tsx`: replace the starter shell with `InvoicePage`
+- [x] **T26** — [Wire-up] `src/app/App.tsx`: replace the starter shell with `InvoicePage`
   (token colors only; drop raw slate/indigo utilities).
 
 ### Polish & verify
