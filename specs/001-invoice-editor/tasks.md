@@ -17,7 +17,7 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   `src/shared/ui` and the `@/` alias at `src/`. Confirm `npm run build` still passes.
 - [x] **T2** — [Setup] Add shadcn primitives: `button input textarea label select card
   dialog separator` (`npx shadcn@latest add …`). Re-export each from `@/shared/ui`.
-- [ ] **T3** — [Setup] In `src/app/styles/index.css`, **merge** (don't overwrite shadcn's
+- [x] **T3** — [Setup] In `src/app/styles/index.css`, **merge** (don't overwrite shadcn's
   init output) the new `@theme` tokens: `--font-poppins`, `--color-bg`, `--color-surface`,
   `--color-border`, `--color-accent`, `--color-accent-soft`, `--color-danger`,
   `--color-danger-fg`. Import Poppins weights 400/500/600/700 in the app entry and set the
