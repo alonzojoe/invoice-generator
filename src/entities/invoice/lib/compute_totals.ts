@@ -6,10 +6,7 @@ export type InvoiceTotals = {
   amountCents: number
 }
 
-/**
- * Derive total hours (days × hours/day) and the amount due (total hours × rate).
- * Blank inputs coalesce to 0, so partial input yields 0 rather than NaN.
- */
+// Blank inputs coalesce to 0, so partial input yields 0 rather than NaN.
 export function computeTotals(work: WorkSummary): InvoiceTotals {
   const days = work.workingDays ?? 0
   const hoursPerDay = work.hoursPerDay ?? 0

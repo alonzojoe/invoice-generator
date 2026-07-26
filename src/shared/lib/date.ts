@@ -4,7 +4,7 @@ function parseISO(iso: string): Date | null {
   return Number.isNaN(d.getTime()) ? null : d
 }
 
-/** "2026-06-30" -> "June 30, 2026". Blank/invalid input -> "". */
+// "2026-06-30" -> "June 30, 2026"; blank/invalid -> "".
 export function formatDate(iso: string): string {
   const d = parseISO(iso)
   if (!d) return ''
@@ -15,10 +15,7 @@ export function formatDate(iso: string): string {
   })
 }
 
-/**
- * Format a billing period. Within one month it collapses to "June 1 – 30, 2026";
- * across months it falls back to "<full> – <full>". Handles a single/blank endpoint.
- */
+// Within one month -> "June 1 – 30, 2026"; across months -> "<full> – <full>".
 export function formatBillingPeriod(start: string, end: string): string {
   const s = parseISO(start)
   const e = parseISO(end)

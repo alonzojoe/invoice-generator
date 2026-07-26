@@ -1,7 +1,6 @@
 import { DEFAULT_CURRENCY } from '@/shared/config'
 import type { Invoice } from '../model/types'
 
-/** A fully blank invoice — every field empty (numbers null), currency defaults to USD. */
 export function createEmptyInvoice(): Invoice {
   return {
     invoiceNumber: '',

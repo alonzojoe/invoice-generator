@@ -1,20 +1,15 @@
 import type { Currency } from '@/shared/config'
 
 export type Party = {
-  /** Person's full name (From) or company name (To). */
   name: string
-  /** Multi-line address; newlines are preserved when rendered. */
   address: string
 }
 
 export type BankIdentifierType = 'SWIFT' | 'IBAN' | 'Other'
 
 export type WorkSummary = {
-  /** Rate in minor units (cents); null when blank. */
-  hourlyRateCents: number | null
-  /** Whole working days; null when blank. */
+  hourlyRateCents: number | null // minor units (cents)
   workingDays: number | null
-  /** Hours worked per day; null when blank. */
   hoursPerDay: number | null
 }
 
@@ -25,15 +20,13 @@ export type PaymentDetails = {
   bankName: string
   accountNumber: string
   identifierType: BankIdentifierType
-  /** Optional; '' hides the identifier row. */
   identifierValue: string
-  /** Data URL for a bank logo or payment QR; null when none. */
-  image: string | null
+  image: string | null // data URL: bank logo or QR
 }
 
 export type Invoice = {
   invoiceNumber: string
-  invoiceDate: string // ISO 'yyyy-mm-dd'; '' when blank
+  invoiceDate: string // ISO yyyy-mm-dd
   billingStart: string
   billingEnd: string
   from: Party
@@ -41,10 +34,9 @@ export type Invoice = {
   serviceDescription: string
   work: WorkSummary
   note: string
-  noteLink: string // URL; '' when none
+  noteLink: string
   payment: PaymentDetails
   closingMessage: string
-  /** Data URL shown above the sign-off name; null when none. */
-  signatureImage: string | null
+  signatureImage: string | null // data URL
   signOffName: string
 }

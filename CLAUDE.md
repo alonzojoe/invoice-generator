@@ -106,9 +106,12 @@ time. The layer folders themselves already exist (each has a short README).
 
 ## Coding Conventions
 
-- **Components:** function components only. One component per file; filename matches
-  the component (`LineItemRow.tsx` exports `LineItemRow`). Co-locate a component's
-  types in the same file unless shared.
+- **Components:** function components only. One component per file. **All filenames are
+  `snake_case`** (`line_item_row.tsx` exports `LineItemRow`; `compute_totals.ts` exports
+  `computeTotals`) — the file name is snake_case, the exported symbol keeps its normal
+  casing. Co-locate a component's types in the same file unless shared.
+- **Comments:** keep them minimal — write self-explanatory code and comment only the
+  non-obvious "why", not the "what".
 - **Props:** define an explicit `type Props = { … }`. Prefer required props; use
   optional only when there's a sensible default.
 - **State:** keep state as local as possible. Lift only when shared. Derive values

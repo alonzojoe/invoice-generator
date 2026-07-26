@@ -1,9 +1,6 @@
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024 // 2 MB
 
-/**
- * Read an image File into a base64 data URL, entirely in the browser (no upload).
- * Rejects non-images and files over {@link MAX_IMAGE_BYTES} with a user-facing message.
- */
+// Reads an image File into a base64 data URL in-browser; rejects non-images / oversized files.
 export function fileToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     if (!file.type.startsWith('image/')) {
