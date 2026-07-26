@@ -16,11 +16,13 @@ export async function exportInvoicePdf(node: HTMLElement, filename: string): Pro
   const imgHeight = (canvas.height * imgWidth) / canvas.width
   const imgData = canvas.toDataURL('image/png')
 
+  // Tolerance so a sub-pixel overflow past one page doesn't add a blank page.
+  const TOLERANCE = 2
   let heightLeft = imgHeight
   let position = 0
   pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)
   heightLeft -= pageHeight
-  while (heightLeft > 0) {
+  while (heightLeft > TOLERANCE) {
     position -= pageHeight
     pdf.addPage()
     pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)

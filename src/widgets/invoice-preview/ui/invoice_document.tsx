@@ -20,9 +20,9 @@ export function InvoiceDocument({ invoice }: Props) {
 
   return (
     <article className="flex w-[794px] min-h-[1123px] flex-col bg-surface font-sans text-ink">
-      <header className="border-b border-border px-14 pb-6 pt-12">
+      <header className="border-b border-border px-14 pb-4 pt-10">
         <h1 className="text-2xl font-bold uppercase tracking-tight">{title}</h1>
-        <div className="mt-4 flex justify-between gap-6 text-sm">
+        <div className="mt-3 flex justify-between gap-6 text-sm">
           <HeaderMeta label="Invoice No" value={invoice.invoiceNumber} />
           <div className="space-y-2 text-right">
             <HeaderMeta
@@ -39,7 +39,7 @@ export function InvoiceDocument({ invoice }: Props) {
         </div>
       </header>
 
-      <div className="flex flex-1 flex-col gap-8 px-14 py-10">
+      <div className="flex flex-1 flex-col gap-5 px-14 py-7">
         <section className="grid grid-cols-2 gap-8">
           <PartyBlock label="From" party={invoice.from} />
           <PartyBlock label="Bill To" party={invoice.to} />
@@ -112,7 +112,7 @@ export function InvoiceDocument({ invoice }: Props) {
         </Section>
       </div>
 
-      <footer className="space-y-4 border-t border-border px-14 pb-12 pt-6">
+      <footer className="space-y-3 border-t border-border px-14 pb-10 pt-5">
         {invoice.closingMessage ? (
           <p className="whitespace-pre-line text-sm leading-relaxed text-ink/80">
             {invoice.closingMessage}
@@ -172,7 +172,7 @@ function PartyBlock({ label, party }: { label: string; party: Party }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink">
+      <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink">
         <span className="h-4 w-1 rounded-full bg-brand" />
         {title}
       </h2>
