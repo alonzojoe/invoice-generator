@@ -99,11 +99,11 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   (token colors only; drop raw slate/indigo utilities).
 
 ### Polish & verify
-- [ ] **T27** — [Polish] a11y + edge-case pass: every input labeled & keyboard-reachable,
+- [x] **T27** — [Polish] a11y + edge-case pass: every input labeled & keyboard-reachable,
   note link `rel="noopener noreferrer"` target `_blank`, blank-on-load verified, partial
   input → totals `0` not `NaN`, invalid image rejected with visible message, addresses
   `whitespace-pre-line`, no hardcoded colors. *(FR-19, FR-21; Constitution a11y/color)*
-- [ ] **T28** — [Verify] `npm run build` + `npm run lint` clean. Manually walk each spec
+- [x] **T28** — [Verify] `npm run build` + `npm run lint` clean. Manually walk each spec
   acceptance criterion, incl.: rate $8 × 22d × 6h → total hours **132**, total
   **$1,056.00 USD**; title "June 2026 Invoice - Joenell Alonzo"; open preview matches;
   download saves **"June 2026 Invoice - Joenell Alonzo.pdf"** looking identical.
