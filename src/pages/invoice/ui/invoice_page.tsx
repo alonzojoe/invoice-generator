@@ -2,7 +2,7 @@ import { useStore } from '@tanstack/react-form'
 import { createSampleInvoice } from '@/entities/invoice'
 import { InvoiceEditor, useInvoiceForm } from '@/widgets/invoice-editor'
 import { InvoiceDocument, PreviewDialog } from '@/widgets/invoice-preview'
-import { Button } from '@/shared/ui'
+import { Button, Logo } from '@/shared/ui'
 
 const PREVIEW_SCALE = 0.6
 const A4_WIDTH = 794
@@ -15,8 +15,8 @@ export function InvoicePage() {
   return (
     <div className="min-h-screen bg-bg text-ink">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
-          <h1 className="text-lg font-semibold tracking-tight">Invoice Generator</h1>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+          <Logo />
           <div className="flex items-center gap-2">
             <Button
               type="button"
