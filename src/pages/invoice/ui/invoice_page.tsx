@@ -1,5 +1,4 @@
 import { useStore } from '@tanstack/react-form'
-import { createSampleInvoice } from '@/entities/invoice'
 import { InvoiceEditor, useInvoiceForm } from '@/widgets/invoice-editor'
 import { InvoiceDocument, PreviewDialog } from '@/widgets/invoice-preview'
 import { Button, Logo } from '@/shared/ui'
@@ -15,21 +14,19 @@ export function InvoicePage() {
   return (
     <div className="min-h-screen bg-bg text-ink">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Logo />
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => form.reset(createSampleInvoice())}
-            >
-              Autofill sample
-            </Button>
-            <PreviewDialog
-              invoice={invoice}
-              trigger={<Button type="button">Preview &amp; Export</Button>}
-            />
-          </div>
+          <PreviewDialog
+            invoice={invoice}
+            trigger={
+              <Button
+                type="button"
+                className="bg-brand text-brand-fg hover:bg-brand/90"
+              >
+                Preview &amp; Export
+              </Button>
+            }
+          />
         </div>
       </header>
 
