@@ -55,10 +55,10 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   `text-destructive` on invalid file. *(FR-17, FR-18)*
 
 ### Feature: export-pdf
-- [ ] **T14** — [Logic] `src/features/export-pdf/lib/exportInvoicePdf.ts`: await
+- [x] **T14** — [Logic] `src/features/export-pdf/lib/export_invoice_pdf.ts`: await
   `document.fonts.ready`, `html2canvas-pro(node, { scale: 2, backgroundColor: '#fff' })`
   → `jsPDF` A4 → `doc.save(filename)`. Typed against `HTMLElement`. *(FR-23)*
-- [ ] **T15** — [Component] `src/features/export-pdf/ui/DownloadPdfButton.tsx`: props
+- [x] **T15** — [Component] `src/features/export-pdf/ui/download_pdf_button.tsx`: props
   `{ targetRef, filename }`; runs the export with a busy state and error surfacing.
   Barrel the feature (`index.ts`). *(FR-23)*
 
