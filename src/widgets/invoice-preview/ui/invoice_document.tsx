@@ -1,6 +1,6 @@
 import {
   computeTotals,
-  deriveInvoiceTitle,
+  deriveInvoiceHeading,
   type Invoice,
   type Party,
 } from '@/entities/invoice'
@@ -11,7 +11,7 @@ type Props = {
 }
 
 export function InvoiceDocument({ invoice }: Props) {
-  const title = deriveInvoiceTitle(invoice.billingStart, invoice.from.name)
+  const title = deriveInvoiceHeading(invoice.billingStart)
   const { totalHours, amountCents } = computeTotals(invoice.work)
   const { currency } = invoice.payment
   const days = invoice.work.workingDays ?? 0
@@ -78,15 +78,16 @@ export function InvoiceDocument({ invoice }: Props) {
                   rel="noopener noreferrer"
                   className="font-medium text-brand underline"
                 >
-                  Link
+                  timesheet
                 </a>
+                .
               </>
             ) : null}
           </p>
         ) : null}
 
         <Section title="Payment Details">
-          <div className="grid grid-cols-[1fr_auto] items-start gap-8">
+          <div className="flex items-start gap-8">
             <dl className="space-y-1 text-sm">
               <PayRow label="Currency" value={currency} />
               <PayRow label="Payment method" value={invoice.payment.method} />
@@ -104,7 +105,7 @@ export function InvoiceDocument({ invoice }: Props) {
               <img
                 src={invoice.payment.image}
                 alt="Payment"
-                className="h-32 w-32 rounded-lg border border-border object-contain"
+                className="h-28 w-28 rounded-lg border border-border object-contain"
               />
             ) : null}
           </div>
@@ -119,16 +120,18 @@ export function InvoiceDocument({ invoice }: Props) {
         ) : null}
         <div>
           <p className="text-sm text-ink/70">Best regards,</p>
-          {invoice.signatureImage ? (
-            <img
-              src={invoice.signatureImage}
-              alt="Signature"
-              className="my-1 h-16 object-contain"
-            />
-          ) : null}
-          {invoice.signOffName ? (
-            <p className="font-semibold text-ink">{invoice.signOffName}</p>
-          ) : null}
+          <div className="relative mt-8 w-fit">
+            {invoice.signOffName ? (
+              <p className="font-semibold text-ink">{invoice.signOffName}</p>
+            ) : null}
+            {invoice.signatureImage ? (
+              <img
+                src={invoice.signatureImage}
+                alt="Signature"
+                className="pointer-events-none absolute -top-8 left-0 h-16 object-contain"
+              />
+            ) : null}
+          </div>
         </div>
       </footer>
     </article>
