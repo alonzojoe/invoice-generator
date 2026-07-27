@@ -72,15 +72,15 @@ export function InvoiceDocument({ invoice }: Props) {
             {invoice.noteLink ? (
               <>
                 {' '}
-                {/* No underline: html2canvas paints the rule at the true baseline but
-                    the glyphs a few px lower, so it lands mid-word and reads as a
-                    strikethrough. Colour and weight carry the link instead; the PDF
-                    gets a real clickable annotation from the export. */}
+                {/* The underline is correct on screen. For the PDF the export swaps it
+                    for a border on its own clone, because html2canvas paints
+                    text-decoration at the true baseline but the glyphs lower, which
+                    lands the rule mid-word. */}
                 <a
                   href={invoice.noteLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-brand"
+                  className="font-medium text-brand underline"
                 >
                   timesheet
                 </a>

@@ -13,6 +13,15 @@ const JPEG_QUALITY = 0.92
 const TEXT_DRIFT_PX = 7
 const LINK_PADDING_PX = 4
 
+// html2canvas paints text-decoration at the baseline it laid out rather than the one it
+// draws to, so a CSS underline lands mid-word and reads as a strikethrough. A border is
+// a box, and boxes it places correctly — so on the clone the underline becomes a border,
+// pushed down to meet the glyphs where they actually end up.
+// 3px lands the rule 1.5px under the glyphs, matching the gap the browser's own
+// underline leaves on screen. Left as-is it renders 2.5px *above* them — the
+// strikethrough. Measured against the rendered bitmap, not guessed.
+const UNDERLINE_OFFSET_PX = 3
+
 /** A clickable region, held as fractions of the page so it survives the scale to A4. */
 type PdfLink = { url: string; x: number; y: number; w: number; h: number }
 
@@ -32,6 +41,9 @@ async function rasterize(node: HTMLElement): Promise<Rasterized> {
     const bounds = stage.getBoundingClientRect()
     const links = [...stage.querySelectorAll<HTMLAnchorElement>('a[href]')].map((anchor) => {
       const rect = anchor.getBoundingClientRect()
+      anchor.style.textDecoration = 'none'
+      anchor.style.borderBottom = '1px solid currentColor'
+      anchor.style.paddingBottom = `${UNDERLINE_OFFSET_PX}px`
       return {
         url: anchor.href,
         x: (rect.left - bounds.left) / bounds.width,
