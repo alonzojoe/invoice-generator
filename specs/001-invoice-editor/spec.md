@@ -42,11 +42,11 @@ Numbered, testable statements of what the system must do.
 ### Invoice header / metadata
 - **FR-1:** The system shall display an invoice title derived as
   `"{Billing month} {year} Invoice - {sender full name}"` (e.g.
-  "June 2026 Invoice - Joenell Alonzo"). This same title, with a `.pdf` extension
-  appended (e.g. "June 2026 Invoice - Joenell Alonzo.pdf"), is the file name used when
+  "June 2026 Invoice - Jane Doe"). This same title, with a `.pdf` extension
+  appended (e.g. "June 2026 Invoice - Jane Doe.pdf"), is the file name used when
   the invoice is exported (see FR-23). The month/year come from the billing period
   start.
-- **FR-2:** The system shall let the user enter an invoice number (e.g. "INV-007").
+- **FR-2:** The system shall let the user enter an invoice number (e.g. "INV-001").
 - **FR-3:** The system shall let the user enter an invoice date.
 - **FR-4:** The system shall let the user enter a billing period as a start date and
   an end date (e.g. June 1 – 30, 2026).
@@ -62,16 +62,16 @@ Numbered, testable statements of what the system must do.
   services rendered. (No multi-row services table.)
 
 ### Work summary & total
-- **FR-8:** The system shall let the user enter an hourly rate (e.g. $8.00).
+- **FR-8:** The system shall let the user enter an hourly rate (e.g. $50.00).
 - **FR-9:** The system shall let the user enter the number of total working days
   (whole days only — e.g. 22) and the number of hours worked per day (e.g. 6).
   Working days and hours-per-day are separate inputs.
 - **FR-10:** The system shall compute and display **total hours worked** as
-  `working days × hours per day` (e.g. 22 × 6 = 132) and the **total amount due** as
-  `total hours × hourly rate` (e.g. 132 × $8.00 = $1,056.00). These are derived, not
+  `working days × hours per day` (e.g. 20 x 8 = 160) and the **total amount due** as
+  `total hours × hourly rate` (e.g. 160 x $50.00 = $8,000.00). These are derived, not
   entered.
 - **FR-11:** All monetary values shall be displayed with the selected currency and
-  formatted consistently (e.g. "$1,056.00 USD"). Money calculations must be exact —
+  formatted consistently (e.g. "$8,000.00 USD"). Money calculations must be exact —
   no rounding errors in the displayed total.
 
 ### Note
@@ -82,7 +82,7 @@ Numbered, testable statements of what the system must do.
 ### Payment details
 - **FR-13:** The system shall let the user select the payment currency from a
   dropdown of supported currencies: **USD** and **EUR**.
-- **FR-14:** The system shall let the user enter a payment method (e.g. "GoTyme Bank").
+- **FR-14:** The system shall let the user enter a payment method (e.g. "Example Bank").
 - **FR-15:** The system shall let the user enter bank-transfer details: account
   holder, bank name, and account number.
 - **FR-16:** The system shall let the user choose a bank identifier **type**
@@ -107,7 +107,7 @@ Numbered, testable statements of what the system must do.
 - **FR-22:** The system shall let the user open a **full preview** of the invoice
   showing exactly how the exported document will look (page-accurate), before exporting.
 - **FR-23:** From the preview, the system shall let the user **download the invoice as a
-  PDF** file named per FR-1 (e.g. "June 2026 Invoice - Joenell Alonzo.pdf"). The PDF is
+  PDF** file named per FR-1 (e.g. "June 2026 Invoice - Jane Doe.pdf"). The PDF is
   a visual snapshot of the rendered invoice; its appearance matches the preview exactly.
 - **FR-24:** The invoice shall present a polished, professional visual design (clear
   typographic hierarchy, consistent spacing, and branded accents) suitable for sending
@@ -116,18 +116,18 @@ Numbered, testable statements of what the system must do.
 ## Acceptance Criteria
 Concrete, checkable conditions. Each maps to one or more requirements.
 
-- [ ] Given a sender name "Joenell Alonzo" and a billing period in June 2026, then
-      the invoice title reads "June 2026 Invoice - Joenell Alonzo" (export file name
-      "June 2026 Invoice - Joenell Alonzo.pdf"). *(FR-1)*
-- [ ] Given the editor, when the user enters invoice number "INV-007", an invoice
+- [ ] Given a sender name "Jane Doe" and a billing period in June 2026, then
+      the invoice title reads "June 2026 Invoice - Jane Doe" (export file name
+      "June 2026 Invoice - Jane Doe.pdf"). *(FR-1)*
+- [ ] Given the editor, when the user enters invoice number "INV-001", an invoice
       date, and a billing period, then those values appear in the rendered header.
       *(FR-2…FR-4)*
 - [ ] Given the editor, when the user enters a From name/address and a To company
       name/address, then both parties appear in the rendered invoice. *(FR-5, FR-6)*
 - [ ] Given the editor, when the user enters a single description of services, then
       it appears in the rendered invoice. *(FR-7)*
-- [ ] Given hourly rate $8.00, 22 working days, and 6 hours per day, then total hours
-      shows 132 and total amount due shows "$1,056.00 USD". *(FR-8…FR-11)*
+- [ ] Given hourly rate $50.00, 20 working days, and 8 hours per day, then total hours
+      shows 160 and total amount due shows "$8,000.00 USD". *(FR-8…FR-11)*
 - [ ] Given a computed total, when the user changes days, hours-per-day, or rate,
       then total hours and total amount due update accordingly. *(FR-10)*
 - [ ] Given the editor, when the user enters a note with a link, then the note and a
@@ -150,7 +150,7 @@ Concrete, checkable conditions. Each maps to one or more requirements.
 - [ ] Given a filled invoice, when the user opens the preview, then it shows a
       page-accurate rendering matching what will be exported. *(FR-22)*
 - [ ] Given the preview, when the user clicks download, then a PDF file named
-      "June 2026 Invoice - Joenell Alonzo.pdf" is saved and visually matches the
+      "June 2026 Invoice - Jane Doe.pdf" is saved and visually matches the
       preview. *(FR-23)*
 - [ ] The rendered invoice uses a consistent typographic hierarchy and branded styling
       (not the browser default look). *(FR-24)*

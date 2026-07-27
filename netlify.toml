@@ -16,6 +16,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# The preset blob changes in place whenever it is re-encrypted, so it must revalidate
+# rather than sit in a cache serving last month's details.
+[[headers]]
+  for = "/invoice-preset.enc"
+  [headers.values]
+    Cache-Control = "no-cache"
+
 [[headers]]
   for = "/*"
   [headers.values]

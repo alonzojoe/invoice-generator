@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react'
 import { useStore } from '@tanstack/react-form'
-import { InvoiceEditor, useInvoiceForm } from '@/widgets/invoice-editor'
+import { KeyRoundIcon } from 'lucide-react'
+import { InvoiceEditor, applyInvoice, useInvoiceForm } from '@/widgets/invoice-editor'
 import { InvoiceDocument, PreviewDialog } from '@/widgets/invoice-preview'
+import { QuickFillDialog, loadEncryptedPreset } from '@/features/quick-fill'
 import { Button, Logo } from '@/shared/ui'
 
 const PREVIEW_SCALE = 0.6
@@ -11,24 +14,62 @@ export function InvoicePage() {
   const form = useInvoiceForm()
   const invoice = useStore(form.store, (s) => s.values)
 
+  const [encryptedPreset, setEncryptedPreset] = useState<string | null>(null)
+  const [unlockOpen, setUnlockOpen] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    loadEncryptedPreset().then((value) => {
+      if (active) setEncryptedPreset(value)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <div className="min-h-screen bg-bg text-ink">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Logo />
-          <PreviewDialog
-            invoice={invoice}
-            trigger={
+          <div className="flex items-center gap-2">
+            {encryptedPreset ? (
               <Button
                 type="button"
-                className="bg-brand text-brand-fg hover:bg-brand/90"
+                variant="ghost"
+                size="icon"
+                onClick={() => setUnlockOpen(true)}
+                aria-label="Fill with saved details"
+                title="Fill with saved details"
+                // Comfortable thumb target on a phone; back to the header's rhythm above md.
+                className="size-10 md:size-8"
               >
-                Preview &amp; Export
+                <KeyRoundIcon />
               </Button>
-            }
-          />
+            ) : null}
+            <PreviewDialog
+              invoice={invoice}
+              trigger={
+                <Button
+                  type="button"
+                  className="bg-brand text-brand-fg hover:bg-brand/90"
+                >
+                  Preview &amp; Export
+                </Button>
+              }
+            />
+          </div>
         </div>
       </header>
+
+      {encryptedPreset ? (
+        <QuickFillDialog
+          open={unlockOpen}
+          onOpenChange={setUnlockOpen}
+          envelope={encryptedPreset}
+          onUnlocked={(preset) => applyInvoice(form, preset)}
+        />
+      ) : null}
 
       <main className="mx-auto max-w-7xl px-4 py-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">

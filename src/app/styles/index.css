@@ -148,4 +148,15 @@ body,
   html {
     @apply font-sans;
   }
+
+  /* WebKit gives the date value its own margin and centres it, which pushes the text
+     past the input's border on iOS. Control height is handled by the Input primitive. */
+  input[type='date']::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    flex: none;
+    margin-inline-start: --spacing(1);
+  }
 }

@@ -11,7 +11,7 @@ export function deriveInvoiceHeading(billingStart: string): string {
   return period ? `${period} Invoice` : 'Invoice'
 }
 
-// "June 2026 Invoice - Joenell Alonzo" — used for the export file name.
+// "June 2026 Invoice - Jane Doe" — used for the export file name.
 export function deriveInvoiceTitle(billingStart: string, senderName: string): string {
   const heading = deriveInvoiceHeading(billingStart)
   const name = senderName.trim()

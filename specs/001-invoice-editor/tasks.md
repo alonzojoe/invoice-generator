@@ -26,7 +26,7 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
 ### Shared logic & config
 - [x] **T4** — [Logic] `src/shared/lib/money.ts`: `roundCents`, `parseRateToCents`
   (integer-string parse — no float drift), `formatMoney(cents, currency)` →
-  `"$1,056.00 USD"`. Export from `@/shared/lib`. *(FR-11)*
+  `"$8,000.00 USD"`. Export from `@/shared/lib`. *(FR-11)*
 - [x] **T5** — [Config] `src/shared/config/currencies.ts`: `CURRENCIES` = USD, EUR
   (`code`/`symbol`/`locale`) + `Currency` re-use. Barrel it. *(FR-13)*
 - [x] **T6** — [Logic] `src/shared/lib/date.ts`: `formatDate`, `formatBillingPeriod`
@@ -41,7 +41,7 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
 - [x] **T9** — [Logic] `src/entities/invoice/lib/computeTotals.ts`: `computeTotals(work)`
   → `{ totalHours, amountCents }`, null-coalescing to 0. *(FR-10)*
 - [x] **T10** — [Logic] `src/entities/invoice/lib/deriveTitle.ts`: `deriveInvoiceTitle`
-  ("June 2026 Invoice - Joenell Alonzo", from `billingStart` + sender name, degrades on
+  ("June 2026 Invoice - Jane Doe", from `billingStart` + sender name, degrades on
   blank) and `deriveExportFileName` (+ `.pdf`). *(FR-1, FR-23)*
 - [x] **T11** — [Config] `src/entities/invoice/config/defaults.ts`:
   `createEmptyInvoice()` — all fields blank, `currency: 'USD'`, numeric fields `null`.
@@ -104,9 +104,9 @@ focused change that type-checks and lints on its own. **Auto-commit after each t
   input → totals `0` not `NaN`, invalid image rejected with visible message, addresses
   `whitespace-pre-line`, no hardcoded colors. *(FR-19, FR-21; Constitution a11y/color)*
 - [x] **T28** — [Verify] `npm run build` + `npm run lint` clean. Manually walk each spec
-  acceptance criterion, incl.: rate $8 × 22d × 6h → total hours **132**, total
-  **$1,056.00 USD**; title "June 2026 Invoice - Joenell Alonzo"; open preview matches;
-  download saves **"June 2026 Invoice - Joenell Alonzo.pdf"** looking identical.
+  acceptance criterion, incl.: rate $50 x 20d x 8h → total hours **160**, total
+  **$8,000.00 USD**; title "June 2026 Invoice - Jane Doe"; open preview matches;
+  download saves **"June 2026 Invoice - Jane Doe.pdf"** looking identical.
 
 ## Notes
 - **Dependency order:** T1–T3 unblock everything (shadcn + tokens + fonts). Shared

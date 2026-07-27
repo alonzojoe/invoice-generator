@@ -59,7 +59,7 @@ export function InvoiceDocument({ invoice }: Props) {
           </dl>
           <div className="mt-4 inline-flex items-baseline gap-3 rounded-lg bg-brand-soft px-4 py-3">
             <span className="text-sm font-medium text-ink/70">Total amount due</span>
-            <span className="text-xl font-bold text-brand">
+            <span className="text-xl font-bold text-ink">
               {formatMoney(amountCents, currency)}
             </span>
           </div>
@@ -72,6 +72,10 @@ export function InvoiceDocument({ invoice }: Props) {
             {invoice.noteLink ? (
               <>
                 {' '}
+                {/* The underline is correct on screen. For the PDF the export swaps it
+                    for a border on its own clone, because html2canvas paints
+                    text-decoration at the true baseline but the glyphs lower, which
+                    lands the rule mid-word. */}
                 <a
                   href={invoice.noteLink}
                   target="_blank"
@@ -172,8 +176,14 @@ function PartyBlock({ label, party }: { label: string; party: Party }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink">
-        <span className="h-4 w-1 rounded-full bg-brand" />
+      {/* The marker is a glyph rather than a box on purpose: html2canvas paints text a
+          few px lower than the browser lays it out, so a box marker that is centred on
+          screen drifts high in the exported PDF. A glyph sits on the heading's own
+          baseline, so preview and export stay identical. */}
+      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-ink">
+        <span aria-hidden="true" className="text-brand">
+          ▌
+        </span>
         {title}
       </h2>
       {children}
