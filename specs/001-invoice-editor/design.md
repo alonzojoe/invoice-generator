@@ -63,7 +63,7 @@ export type WorkSummary = {
 
 export type PaymentDetails = {
   currency: Currency              // defaults to 'USD' (a dropdown needs a value)
-  method: string                  // e.g. "GoTyme Bank"
+  method: string                  // e.g. "Example Bank"
   accountHolder: string
   bankName: string
   accountNumber: string
@@ -98,7 +98,7 @@ export function computeTotals(work: WorkSummary): InvoiceTotals
 // amountCents = roundCents((hourlyRateCents ?? 0) * totalHours)
 
 export function deriveInvoiceTitle(billingStart: string, senderName: string): string
-// "June 2026 Invoice - Joenell Alonzo" (month/year from billingStart; degrades if blank)
+// "June 2026 Invoice - Jane Doe" (month/year from billingStart; degrades if blank)
 export function deriveExportFileName(billingStart: string, senderName: string): string
 // deriveInvoiceTitle(...) + '.pdf'
 ```
@@ -106,8 +106,8 @@ export function deriveExportFileName(billingStart: string, senderName: string): 
 ```ts
 // shared/lib/money.ts — the single money utility
 export function roundCents(n: number): number                   // one rounding rule (Math.round)
-export function parseRateToCents(input: string): number | null  // "8.00" -> 800, no float drift
-export function formatMoney(cents: number, currency: Currency): string  // "$1,056.00 USD"
+export function parseRateToCents(input: string): number | null  // "50.00" -> 5000, no float drift
+export function formatMoney(cents: number, currency: Currency): string  // "$8,000.00 USD"
 
 // shared/config/currencies.ts
 export const CURRENCIES = [
@@ -224,7 +224,7 @@ it on A4 Poppins:
   chip with bold `text-accent` — the visual anchor.
 - **Note**: muted italic with an inline clickable link (on-screen).
 - **Payment Details**: two columns — details left; uploaded logo/QR framed in a
-  `border-border` box right (mirrors the sample's GoTyme placement, but contained).
+  `border-border` box right (mirrors the sample's bank-logo placement, but contained).
 - **Footer**: closing message, optional **signature image**, then bold sign-off name.
 
 ## Constitution Check

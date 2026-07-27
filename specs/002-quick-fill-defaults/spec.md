@@ -62,28 +62,28 @@ including anyone who inspects the page or the repository.
 
 | Field | Value |
 | --- | --- |
-| Invoice number | INV-007 |
+| Invoice number | INV-001 |
 | Invoice date | 30 June 2026 |
 | Billing period | 1 – 30 June 2026 |
-| From | Joenell C. Alonzo — San Vicente, Santo Tomas, Pampanga, Philippines 2020 |
-| Bill to | PROMEET — 24-26 Arcadia Avenue, Fin009, London, United Kingdom, N3 2JU |
-| Description | Frontend developer work rendered for client Agwanet based on the approved schedule and submitted timesheet. |
-| Hourly rate | $8.00 USD |
-| Working days | 22 |
-| Hours per day | 6 |
+| From | Jane Doe — 123 Example Street, Springfield, Exampleland 0000 |
+| Bill to | ACME LTD — 1 Sample Road, Suite 100, London, United Kingdom, N1 1AA |
+| Description | Frontend developer work rendered for client Northwind based on the approved schedule and submitted timesheet. |
+| Hourly rate | $50.00 USD |
+| Working days | 20 |
+| Hours per day | 8 |
 | Note | Full daily breakdown is available in the attached — linking to the owner's timesheet |
 | Currency | USD |
-| Payment method | GoTyme Bank |
-| Account holder | JOENELL CANLAS ALONZO |
-| Bank | GoTyme Bank |
-| Account number | 018469301119 |
-| SWIFT | GOTYPHM2XXX |
+| Payment method | Example Bank |
+| Account holder | JANE Q DOE |
+| Bank | Example Bank |
+| Account number | 000000000000 |
+| SWIFT | EXBKXXXXXXX |
 | Closing | Thank you for the opportunity to work with your team. / Please let me know if you need any clarification or additional details. |
-| Sign-off | Joenell C. Alonzo |
-| Bank logo | GoTyme mark, shown beside the payment details |
+| Sign-off | Jane Doe |
+| Bank logo | Example Bank mark, shown beside the payment details |
 | Signature | Handwritten signature, overlaid on the printed sign-off name |
 
-Derived totals (132 hours, $1,056.00 USD) are computed from rate × days × hours and are
+Derived totals (160 hours, $8,000.00 USD) are computed from rate × days × hours and are
 not stored.
 
 Both images are carried inside the preset as data URLs, so they are encrypted with
