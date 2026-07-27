@@ -172,8 +172,14 @@ function PartyBlock({ label, party }: { label: string; party: Party }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink">
-        <span data-pdf-align-to-text className="h-4 w-1 rounded-full bg-brand" />
+      {/* The marker is a glyph rather than a box on purpose: html2canvas paints text a
+          few px lower than the browser lays it out, so a box marker that is centred on
+          screen drifts high in the exported PDF. A glyph sits on the heading's own
+          baseline, so preview and export stay identical. */}
+      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-ink">
+        <span aria-hidden="true" className="text-brand">
+          ▌
+        </span>
         {title}
       </h2>
       {children}
