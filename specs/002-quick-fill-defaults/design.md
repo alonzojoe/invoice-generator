@@ -36,18 +36,25 @@ the passphrase means there is nothing to read without it.
 
 ## Where the ciphertext lives
 
-`.env` → `VITE_INVOICE_PRESET`, read via `import.meta.env`.
+`public/invoice-preset.enc`, fetched at runtime.
 
-Vite inlines `VITE_`-prefixed variables into the bundle, so this is **not** a hiding
-place — it is exactly as public as the source. That is acceptable here precisely because
-the value is ciphertext. It buys two things: the blob stays out of git (`.env` is
-ignored), and re-encrypting with new details needs no code change.
+An env var (`VITE_INVOICE_PRESET`) was the first choice, on the reasoning that the blob
+should stay out of git. That was wrong on both counts. Vite inlines `VITE_`-prefixed
+values into the bundle, so an env var is exactly as public as a committed file — it hid
+nothing. And once the bank logo and signature went into the preset the blob reached
+38 512 characters, past Netlify's 5 000-character cap on environment variables, so it
+could not be set at all.
 
-The passphrase is never an env var. Putting it in `.env` would inline it next to the
-ciphertext and defeat the whole scheme.
+Committing ciphertext was always what CR-1 asked for. As a static file it has no size
+ceiling, needs no host configuration, and cannot drift out of sync with the local copy
+the way a pasted variable does. `netlify.toml` marks it `no-cache` so a redeploy never
+serves a stale preset.
 
-If `VITE_INVOICE_PRESET` is absent the feature disables itself — the trigger does
-nothing — so a fresh clone without `.env` still builds and runs.
+The passphrase is never stored — not here, not in an env var, not in the browser.
+
+If the file is absent the feature disables itself and the trigger is not rendered, so a
+fresh clone still builds and runs. The fetch also rejects an HTML body, because an SPA
+host answers a missing path with `index.html` and HTTP 200 rather than a 404.
 
 ## Generating the ciphertext
 
@@ -61,8 +68,8 @@ Prompts for the passphrase (never echoed, never taken as an argv so it stays out
 shell history), prints the env line to paste. Node's `webcrypto` is used so the script
 and the browser share one implementation and cannot drift.
 
-The plaintext `preset.json` is the owner's to keep locally; `.gitignore` covers `*.local`
-and the `.env*` family, and the file is deleted after use.
+The script writes `public/invoice-preset.enc` directly. The plaintext `preset.json` is
+the owner's to keep locally and is deleted after use.
 
 ## Structure (FSD)
 
