@@ -173,7 +173,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section>
       <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink">
-        <span className="h-4 w-1 rounded-full bg-brand" />
+        <span data-pdf-align-to-text className="h-4 w-1 rounded-full bg-brand" />
         {title}
       </h2>
       {children}
