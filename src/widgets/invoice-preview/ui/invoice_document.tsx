@@ -59,7 +59,7 @@ export function InvoiceDocument({ invoice }: Props) {
           </dl>
           <div className="mt-4 inline-flex items-baseline gap-3 rounded-lg bg-brand-soft px-4 py-3">
             <span className="text-sm font-medium text-ink/70">Total amount due</span>
-            <span className="text-xl font-bold text-brand">
+            <span className="text-xl font-bold text-ink">
               {formatMoney(amountCents, currency)}
             </span>
           </div>
