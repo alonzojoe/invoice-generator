@@ -1,13 +1,30 @@
 import html2canvas from 'html2canvas-pro'
 import { jsPDF } from 'jspdf'
 
+// Rasterising the invoice where it sits — inside the preview dialog, which Radix
+// positions with a transform — makes html2canvas lay words on top of each other
+// ("Frontenddeveloperwork"). Copying it onto a plain off-screen stage first renders
+// it correctly. The html2canvas options themselves are unchanged.
+async function rasterize(node: HTMLElement): Promise<HTMLCanvasElement> {
+  const stage = document.createElement('div')
+  stage.style.cssText = `position:fixed;top:0;left:-10000px;width:${node.offsetWidth}px;background:#ffffff;`
+  stage.appendChild(node.cloneNode(true))
+  document.body.appendChild(stage)
+
+  try {
+    return await html2canvas(stage, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+    })
+  } finally {
+    stage.remove()
+  }
+}
+
 export async function exportInvoicePdf(node: HTMLElement, filename: string): Promise<void> {
   await document.fonts.ready
-  const canvas = await html2canvas(node, {
-    scale: 2,
-    backgroundColor: '#ffffff',
-    useCORS: true,
-  })
+  const canvas = await rasterize(node)
 
   const pdf = new jsPDF({ unit: 'px', format: 'a4', orientation: 'portrait' })
   const pageWidth = pdf.internal.pageSize.getWidth()
