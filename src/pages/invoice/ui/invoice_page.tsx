@@ -1,21 +1,43 @@
+import { useState } from 'react'
 import { useStore } from '@tanstack/react-form'
-import { InvoiceEditor, useInvoiceForm } from '@/widgets/invoice-editor'
+import { InvoiceEditor, applyInvoice, useInvoiceForm } from '@/widgets/invoice-editor'
 import { InvoiceDocument, PreviewDialog } from '@/widgets/invoice-preview'
+import { QuickFillDialog, getEncryptedPreset, useSecretKnock } from '@/features/quick-fill'
 import { Button, Logo } from '@/shared/ui'
 
 const PREVIEW_SCALE = 0.6
 const A4_WIDTH = 794
 const A4_HEIGHT = 1123
 
+const KNOCK_PRESSES = 3
+// Gap allowed between consecutive presses. Generous enough for a deliberate
+// three-press without a stopwatch, short enough that stray clicks never add up.
+const KNOCK_WINDOW_MS = 1200
+
 export function InvoicePage() {
   const form = useInvoiceForm()
   const invoice = useStore(form.store, (s) => s.values)
+
+  const encryptedPreset = getEncryptedPreset()
+  const [unlockOpen, setUnlockOpen] = useState(false)
+  const handleLogoPress = useSecretKnock({
+    presses: KNOCK_PRESSES,
+    windowMs: KNOCK_WINDOW_MS,
+    onUnlock: () => setUnlockOpen(true),
+  })
 
   return (
     <div className="min-h-screen bg-bg text-ink">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Logo />
+          <button
+            type="button"
+            onClick={encryptedPreset ? handleLogoPress : undefined}
+            aria-label="Invoicely DEV"
+            className="rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <Logo />
+          </button>
           <PreviewDialog
             invoice={invoice}
             trigger={
@@ -29,6 +51,15 @@ export function InvoicePage() {
           />
         </div>
       </header>
+
+      {encryptedPreset ? (
+        <QuickFillDialog
+          open={unlockOpen}
+          onOpenChange={setUnlockOpen}
+          envelope={encryptedPreset}
+          onUnlocked={(preset) => applyInvoice(form, preset)}
+        />
+      ) : null}
 
       <main className="mx-auto max-w-7xl px-4 py-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">

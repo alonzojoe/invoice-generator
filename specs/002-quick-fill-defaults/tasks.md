@@ -1,0 +1,47 @@
+# Tasks: Quick-Fill Defaults
+
+> Stage 3 of SDD — the ordered work list. Reads from `design.md`.
+
+**Feature:** `002-quick-fill-defaults`
+**Design:** ./design.md
+
+## Tasks
+
+- [x] **T1** — [Setup] Ignore the `.env*` family (keeping `.env.example`) so the
+  ciphertext and any local plaintext never reach git. *(CR-1)*
+- [x] **T2** — [Tooling] `scripts/encrypt_preset.mjs`: read a plaintext preset JSON,
+  prompt for the passphrase without echoing it, derive a key (PBKDF2-SHA-256, 250k,
+  16-byte salt), encrypt with AES-GCM (12-byte IV), print
+  `VITE_INVOICE_PRESET=base64(salt||iv||ct)`. *(design "Generating the ciphertext")*
+- [x] **T3** — [Config] `.env.example` documenting `VITE_INVOICE_PRESET`, how to
+  regenerate it, and that the passphrase is never stored. Generate the real `.env`
+  from the owner's details. *(CR-1, CR-2)*
+- [x] **T4** — [Logic] `src/features/quick-fill/lib/decrypt_preset.ts`:
+  `decryptPreset(envelope, passphrase)` → `Invoice`, mirroring the script's parameters
+  via Web Crypto. Throws on a wrong passphrase. *(CR-3)*
+- [x] **T5** — [Logic] `src/features/quick-fill/model/use_secret_knock.ts`:
+  `useSecretKnock({ presses, windowMs, onUnlock })` → click handler that fires only on
+  N presses inside the window and resets otherwise. *(AC-1, AC-2)*
+- [x] **T6** — [Component] `src/features/quick-fill/ui/quick_fill_dialog.tsx`: obscured
+  passphrase field, pending state during derivation, inline error on failure, state
+  reset on open, autofocus + Enter + Escape. Barrel the feature. *(AC-3…AC-7)*
+- [x] **T7** — [Cleanup] Delete `createSampleInvoice()` — the plaintext preset with the
+  real account number. *(CR-4)*
+- [x] **T8** — [Wire-up] Make the header logo the trigger in `InvoicePage`: wrap in a
+  keyboard-reachable button, open the dialog on the third press, and apply the preset on
+  success. Disable the trigger when `VITE_INVOICE_PRESET` is unset. *(AC-4, AC-8, AC-9)*
+- [x] **T8a** — [Logic] `applyInvoice(form, invoice)` in the editor widget.
+  `form.reset(values)` leaves the store untouched in @tanstack/react-form 1.33 — verified
+  against a live form — so assign each top-level field instead. *(AC-4, AC-8)*
+- [x] **T8b** — [Component] Add `react-hot-toast`: `Toaster` at the app root, success
+  toast on unlock and error toast on a wrong passphrase, alongside the inline error.
+- [x] **T9** — [Verify] `npm run build` + `npm run lint` clean. Walk every acceptance
+  criterion in the browser: three presses open the prompt, one or two do nothing, spaced
+  presses do not accumulate, wrong passphrase errors without touching the form, correct
+  passphrase fills all fields and the preview updates.
+
+## Notes
+- **Dependency order:** T1 → T2 → T3 produce the ciphertext everything else reads.
+  T4/T5 are independent; T6 needs both; T8 needs T6 and T7.
+- **Acceptance-criterion coverage:** AC-1/AC-2→T5; AC-3…AC-7→T6; AC-4/AC-8/AC-9→T8;
+  CR-1→T1/T3; CR-2→T2/T3; CR-3→T4; CR-4→T7. Final verification in T9.
