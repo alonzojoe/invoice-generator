@@ -80,9 +80,16 @@ including anyone who inspects the page or the repository.
 | SWIFT | GOTYPHM2XXX |
 | Closing | Thank you for the opportunity to work with your team. / Please let me know if you need any clarification or additional details. |
 | Sign-off | Joenell C. Alonzo |
+| Bank logo | GoTyme mark, shown beside the payment details |
+| Signature | Handwritten signature, overlaid on the printed sign-off name |
 
 Derived totals (132 hours, $1,056.00 USD) are computed from rate × days × hours and are
 not stored.
+
+Both images are carried inside the preset as data URLs, so they are encrypted with
+everything else and restored by the same single unlock — nothing to re-attach by hand
+each month. The signature must keep its alpha channel: it sits on top of the printed
+name, and an opaque background would blank the name out.
 
 ## Confidentiality requirement
 
