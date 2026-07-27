@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useStore } from '@tanstack/react-form'
 import { KeyRoundIcon } from 'lucide-react'
 import { InvoiceEditor, applyInvoice, useInvoiceForm } from '@/widgets/invoice-editor'
 import { InvoiceDocument, PreviewDialog } from '@/widgets/invoice-preview'
-import { QuickFillDialog, getEncryptedPreset } from '@/features/quick-fill'
+import { QuickFillDialog, loadEncryptedPreset } from '@/features/quick-fill'
 import { Button, Logo } from '@/shared/ui'
 
 const PREVIEW_SCALE = 0.6
@@ -14,8 +14,18 @@ export function InvoicePage() {
   const form = useInvoiceForm()
   const invoice = useStore(form.store, (s) => s.values)
 
-  const encryptedPreset = getEncryptedPreset()
+  const [encryptedPreset, setEncryptedPreset] = useState<string | null>(null)
   const [unlockOpen, setUnlockOpen] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    loadEncryptedPreset().then((value) => {
+      if (active) setEncryptedPreset(value)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   return (
     <div className="min-h-screen bg-bg text-ink">

@@ -63,7 +63,23 @@ export async function decryptPreset(envelope: string, passphrase: string): Promi
   return JSON.parse(new TextDecoder().decode(plaintext)) as Invoice
 }
 
-export function getEncryptedPreset(): string | null {
-  const value = import.meta.env.VITE_INVOICE_PRESET
-  return typeof value === 'string' && value.length > 0 ? value : null
+/**
+ * The blob lives in a static file rather than an env var: with the bank logo and
+ * signature embedded it runs to ~38 KB, and Netlify caps environment variables at
+ * 5 000 characters. Committing it is fine — it is ciphertext, and useless without
+ * the passphrase.
+ *
+ * Resolves to null when the file is absent, which disables the feature rather than
+ * breaking the page.
+ */
+export async function loadEncryptedPreset(): Promise<string | null> {
+  try {
+    const response = await fetch(`${import.meta.env.BASE_URL}invoice-preset.enc`)
+    if (!response.ok) return null
+    const value = (await response.text()).trim()
+    // A missing file on an SPA host answers 200 with the index.html fallback.
+    return value.length > 0 && !value.startsWith('<') ? value : null
+  } catch {
+    return null
+  }
 }

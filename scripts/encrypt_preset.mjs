@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Encrypts a plaintext invoice preset into the opaque blob shipped as
-// VITE_INVOICE_PRESET. Run by hand whenever the standing details change:
+// Encrypts a plaintext invoice preset into public/invoice-preset.enc, the opaque blob
+// the app fetches at runtime. Run by hand whenever the standing details change:
 //
 //   node scripts/encrypt_preset.mjs preset.json
 //
 // The passphrase is prompted for, never taken from argv, so it stays out of shell
 // history. It is not written anywhere — losing it means re-encrypting from plaintext.
 
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { webcrypto } from 'node:crypto'
 import { createInterface } from 'node:readline'
 
@@ -108,5 +108,7 @@ envelope.set(salt, 0)
 envelope.set(iv, salt.length)
 envelope.set(ciphertext, salt.length + iv.length)
 
-console.log('\nAdd this line to .env (and to your host’s environment variables):\n')
-console.log(`VITE_INVOICE_PRESET=${Buffer.from(envelope).toString('base64')}\n`)
+const OUTPUT = 'public/invoice-preset.enc'
+writeFileSync(OUTPUT, Buffer.from(envelope).toString('base64'))
+console.log(`\nWrote ${OUTPUT} (${Buffer.from(envelope).toString('base64').length} chars).`)
+console.log('Commit it — it is ciphertext — then delete your plaintext preset.json.\n')
