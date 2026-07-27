@@ -69,7 +69,6 @@ and the `.env*` family, and the file is deleted after use.
 ```
 src/features/quick-fill/
   lib/decrypt_preset.ts      decryptPreset(envelope, passphrase) -> Invoice
-  model/use_secret_knock.ts  usePressCount(count, windowMs) -> handler
   ui/quick_fill_dialog.tsx   passphrase modal
   index.ts
 ```
@@ -83,17 +82,14 @@ real details in plaintext and is unused. It is deleted (CR-4).
 
 ## Trigger
 
-The header logo. It is the only chrome that is always present and carries no action, so
-overloading it costs nothing and hints at nothing (AC-9).
+A key icon button in the header, beside "Preview & Export" — one press, no gesture to
+remember, and equally reachable by thumb or keyboard. It is `size-10` on phones for a
+comfortable touch target, dropping to `size-8` above `md` to match the header's rhythm.
 
-`usePressCount` counts presses and resets when the gap between two exceeds the window
-(AC-2), returning a handler for `onClick`. The window is 600 ms — comfortable for a
-deliberate triple-press, short enough that unrelated clicks minutes apart never
-accumulate.
-
-Wrapping the logo in a `<button>` keeps it keyboard reachable, which the constitution
-requires of every control. It gets `aria-label="Invoicely DEV"` — naming the thing the
-user sees, not the easter egg.
+An earlier draft used a three-press "secret knock" on the logo. That was dropped: it was
+undiscoverable on a phone, and hiding the trigger bought nothing — the confidentiality
+comes from the encryption, not from the control being hard to find. The button is
+rendered only when a preset is configured, so a fresh clone shows no dead affordance.
 
 ## Decryption flow
 

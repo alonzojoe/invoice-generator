@@ -19,9 +19,9 @@
 - [x] **T4** — [Logic] `src/features/quick-fill/lib/decrypt_preset.ts`:
   `decryptPreset(envelope, passphrase)` → `Invoice`, mirroring the script's parameters
   via Web Crypto. Throws on a wrong passphrase. *(CR-3)*
-- [x] **T5** — [Logic] `src/features/quick-fill/model/use_secret_knock.ts`:
-  `useSecretKnock({ presses, windowMs, onUnlock })` → click handler that fires only on
-  N presses inside the window and resets otherwise. *(AC-1, AC-2)*
+- [x] **T5** — ~~Secret triple-press knock hook.~~ Superseded by T8c: the hidden gesture
+  was undiscoverable on a phone and bought nothing, since confidentiality comes from the
+  encryption rather than from hiding the trigger. Hook deleted.
 - [x] **T6** — [Component] `src/features/quick-fill/ui/quick_fill_dialog.tsx`: obscured
   passphrase field, pending state during derivation, inline error on failure, state
   reset on open, autofocus + Enter + Escape. Barrel the feature. *(AC-3…AC-7)*
@@ -35,6 +35,9 @@
   against a live form — so assign each top-level field instead. *(AC-4, AC-8)*
 - [x] **T8b** — [Component] Add `react-hot-toast`: `Toaster` at the app root, success
   toast on unlock and error toast on a wrong passphrase, alongside the inline error.
+- [x] **T8c** — [Component] Replace the logo knock with a key icon button beside
+  "Preview & Export": one press, `size-10` on phones for a thumb-sized target and
+  `size-8` above `md`, hidden when no preset is configured. *(AC-1, AC-2, AC-9)*
 - [x] **T9** — [Verify] `npm run build` + `npm run lint` clean. Walk every acceptance
   criterion in the browser: three presses open the prompt, one or two do nothing, spaced
   presses do not accumulate, wrong passphrase errors without touching the form, correct

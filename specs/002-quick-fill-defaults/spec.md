@@ -13,37 +13,39 @@ one of those fields has to be retyped from scratch on each visit, which is slow 
 invites typos in figures that matter (account number, rate, hours).
 
 They want a shortcut that fills the whole form with their standing details in one
-action — but they do not want that shortcut sitting in plain view of anyone they hand
-the page to, because it carries their personal and banking information.
+action. Because those details are personal and banking information, the shortcut has to
+ask for a passphrase, and the details must be unreadable to anyone who does not have it —
+including anyone who inspects the page or the repository.
 
 ## Goals
 
 - Fill every invoice field with the owner's standing details in one action.
-- Keep the shortcut out of the ordinary UI so a casual visitor never stumbles into it.
 - Require a passphrase before the details are revealed.
+- Reachable in one press, on a phone as well as a desktop.
 
 ## Non-goals
 
-- Real access control. This is a client-side app: the shortcut is a speed bump against
-  casual discovery, not a security boundary. See "Risks".
+- Hiding the trigger. The button is plainly visible; confidentiality rests on the
+  encryption, not on the control being hard to find.
+- Server-side access control. This is a client-side app, so protection is limited to
+  what encryption at rest can give. See "Risks".
 - Storing or editing multiple presets. One preset is enough.
 - Remembering the unlock between visits.
 
 ## User stories
 
-1. **As the owner**, I press the hidden trigger three times, enter my passphrase, and
-   the form fills with my standing details so I can adjust the month and export.
+1. **As the owner**, I press the key button, enter my passphrase, and the form fills
+   with my standing details so I can adjust the month and export.
 2. **As the owner**, if I mistype the passphrase I am told so and can retry without
    losing my place.
-3. **As a casual visitor**, I never encounter the shortcut during normal use, and if I
-   do find it I cannot get past the passphrase prompt.
+3. **As a casual visitor**, I can press the key button but cannot get past the
+   passphrase prompt, and the details stay encrypted.
 
 ## Acceptance criteria
 
-- **AC-1** Pressing the hidden trigger three times in quick succession opens a
-  passphrase prompt. One or two presses do nothing.
-- **AC-2** Presses spaced too far apart do not accumulate — the count resets, so ordinary
-  interaction never opens the prompt by accident.
+- **AC-1** A key button in the header opens the passphrase prompt in one press.
+- **AC-2** The button is a comfortable touch target on a phone and does not push the
+  header into a horizontal scroll.
 - **AC-3** The prompt has a single obscured passphrase field and a confirm action.
 - **AC-4** The correct passphrase closes the prompt and replaces every field in the form
   with the standing details listed in "Preset contents".
@@ -54,7 +56,7 @@ the page to, because it carries their personal and banking information.
   Enter submits, Escape closes.
 - **AC-8** After filling, the live preview and the exported PDF reflect the new values
   with no further action.
-- **AC-9** The trigger gives no visual hint of its behaviour in its resting state.
+- **AC-9** The trigger is hidden entirely when no preset is configured.
 
 ## Preset contents
 

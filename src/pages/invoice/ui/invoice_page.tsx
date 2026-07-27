@@ -1,18 +1,14 @@
 import { useState } from 'react'
 import { useStore } from '@tanstack/react-form'
+import { KeyRoundIcon } from 'lucide-react'
 import { InvoiceEditor, applyInvoice, useInvoiceForm } from '@/widgets/invoice-editor'
 import { InvoiceDocument, PreviewDialog } from '@/widgets/invoice-preview'
-import { QuickFillDialog, getEncryptedPreset, useSecretKnock } from '@/features/quick-fill'
+import { QuickFillDialog, getEncryptedPreset } from '@/features/quick-fill'
 import { Button, Logo } from '@/shared/ui'
 
 const PREVIEW_SCALE = 0.6
 const A4_WIDTH = 794
 const A4_HEIGHT = 1123
-
-const KNOCK_PRESSES = 3
-// Gap allowed between consecutive presses. Generous enough for a deliberate
-// three-press without a stopwatch, short enough that stray clicks never add up.
-const KNOCK_WINDOW_MS = 1200
 
 export function InvoicePage() {
   const form = useInvoiceForm()
@@ -20,35 +16,39 @@ export function InvoicePage() {
 
   const encryptedPreset = getEncryptedPreset()
   const [unlockOpen, setUnlockOpen] = useState(false)
-  const handleLogoPress = useSecretKnock({
-    presses: KNOCK_PRESSES,
-    windowMs: KNOCK_WINDOW_MS,
-    onUnlock: () => setUnlockOpen(true),
-  })
 
   return (
     <div className="min-h-screen bg-bg text-ink">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <button
-            type="button"
-            onClick={encryptedPreset ? handleLogoPress : undefined}
-            aria-label="Invoicely DEV"
-            className="rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <Logo />
-          </button>
-          <PreviewDialog
-            invoice={invoice}
-            trigger={
+          <Logo />
+          <div className="flex items-center gap-2">
+            {encryptedPreset ? (
               <Button
                 type="button"
-                className="bg-brand text-brand-fg hover:bg-brand/90"
+                variant="ghost"
+                size="icon"
+                onClick={() => setUnlockOpen(true)}
+                aria-label="Fill with saved details"
+                title="Fill with saved details"
+                // Comfortable thumb target on a phone; back to the header's rhythm above md.
+                className="size-10 md:size-8"
               >
-                Preview &amp; Export
+                <KeyRoundIcon />
               </Button>
-            }
-          />
+            ) : null}
+            <PreviewDialog
+              invoice={invoice}
+              trigger={
+                <Button
+                  type="button"
+                  className="bg-brand text-brand-fg hover:bg-brand/90"
+                >
+                  Preview &amp; Export
+                </Button>
+              }
+            />
+          </div>
         </div>
       </header>
 
