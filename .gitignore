@@ -17,6 +17,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Decrypted invoice preset (plaintext with private details — never commit)
+preset.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
