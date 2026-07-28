@@ -4,6 +4,21 @@ function parseISO(iso: string): Date | null {
   return Number.isNaN(d.getTime()) ? null : d
 }
 
+// Local date parts, not toISOString(), to avoid a UTC off-by-one day.
+export function toISODate(d: Date): string {
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${d.getFullYear()}-${month}-${day}`
+}
+
+export function startOfMonth(ref: Date): Date {
+  return new Date(ref.getFullYear(), ref.getMonth(), 1)
+}
+
+export function endOfMonth(ref: Date): Date {
+  return new Date(ref.getFullYear(), ref.getMonth() + 1, 0)
+}
+
 // "2026-06-30" -> "June 30, 2026"; blank/invalid -> "".
 export function formatDate(iso: string): string {
   const d = parseISO(iso)

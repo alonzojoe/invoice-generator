@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useStore } from '@tanstack/react-form'
 import { KeyRoundIcon } from 'lucide-react'
+import { currentMonthDates } from '@/entities/invoice'
 import { InvoiceEditor, applyInvoice, useInvoiceForm } from '@/widgets/invoice-editor'
 import { InvoiceDocument, PreviewDialog } from '@/widgets/invoice-preview'
 import { QuickFillDialog, loadEncryptedPreset } from '@/features/quick-fill'
@@ -67,7 +68,7 @@ export function InvoicePage() {
           open={unlockOpen}
           onOpenChange={setUnlockOpen}
           envelope={encryptedPreset}
-          onUnlocked={(preset) => applyInvoice(form, preset)}
+          onUnlocked={(preset) => applyInvoice(form, { ...preset, ...currentMonthDates() })}
         />
       ) : null}
 

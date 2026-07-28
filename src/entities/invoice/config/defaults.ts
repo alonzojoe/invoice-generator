@@ -1,12 +1,11 @@
 import { DEFAULT_CURRENCY } from '@/shared/config'
 import type { Invoice } from '../model/types'
+import { currentMonthDates } from '../lib/current_month_dates'
 
 export function createEmptyInvoice(): Invoice {
   return {
     invoiceNumber: '',
-    invoiceDate: '',
-    billingStart: '',
-    billingEnd: '',
+    ...currentMonthDates(),
     from: { name: '', address: '' },
     to: { name: '', address: '' },
     serviceDescription: '',
