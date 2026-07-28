@@ -159,4 +159,15 @@ body,
     flex: none;
     margin-inline-start: --spacing(1);
   }
+
+  /* iOS keeps a native intrinsic min-width on date inputs that ignores w-full/min-w-0
+     and overflows the field; reset appearance so it honours the container. Scoped to
+     iOS via -webkit-touch-callout to keep the desktop picker indicator. */
+  @supports (-webkit-touch-callout: none) {
+    input[type='date'] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+    }
+  }
 }
