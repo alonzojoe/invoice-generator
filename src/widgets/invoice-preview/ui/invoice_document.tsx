@@ -54,7 +54,7 @@ export function InvoiceDocument({ invoice }: Props) {
         <Section title="Work Summary">
           <dl className="grid max-w-lg grid-cols-2 gap-x-8 gap-y-2 text-sm">
             <SummaryRow label="Hourly rate" value={formatMoney(rateCents, currency)} />
-            <SummaryRow label="Working" value={`${days} days × ${hoursPerDay} hrs/day`} />
+            <SummaryRow label="Working days" value={`${days} days × ${hoursPerDay} hrs/day`} />
             <SummaryRow label="Total hours worked" value={`${totalHours} hours`} />
           </dl>
           <div className="mt-4 inline-flex items-baseline gap-3 rounded-lg bg-brand-soft px-4 py-3">
